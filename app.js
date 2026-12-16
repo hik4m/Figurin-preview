@@ -1109,7 +1109,7 @@ function updatePvCart() {
 function goView(v, force) {
   if (v === pvView || pvBusy) return; const A = $(`.pv-view[data-v=${pvView}]`), B = $(`.pv-view[data-v=${v}]`), box = $('#pvViews'); if (!A || !B) return;
   $$('[data-view]').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === v));
-  let id = CFG.sel.transition; if (['scroll-based-reveal', 'depth-parallax'].includes(id)) id = 'fade-transition';
+  let id = CFG.sel.transition; if (['scroll-based-reveal', 'depth-parallax'].includes(id) || (id === 'shared-element-transition' && (!$('[data-fig]', A) || !$('[data-fig]', B)))) id = 'fade-transition';
   if (mo().rm) { A.style.display = 'none'; B.style.display = 'flex'; pvView = v; updatePvCart(); return; }
   pvBusy = true; box.style.minHeight = A.offsetHeight + 'px'; box.classList.add('trans');
   runTrans(id, A, B, () => { box.classList.remove('trans'); box.style.minHeight = ''; A.style.display = 'none'; pvView = v; pvBusy = false; updatePvCart(); if (v === 'home') box.scrollIntoView({ block: 'nearest' }); });
