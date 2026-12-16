@@ -888,3 +888,29 @@ html[data-palette="cuy"] .wizard-palette,html[data-palette="cuy"] .wizard-step{b
 .pv-collection-card p{font-size:13px;color:var(--pv-mu,var(--muted));min-height:38px}
 .pv-collection-card .btn{margin-top:auto}
 @media(max-width:680px){.pv-collection-grid{grid-template-columns:1fr}}
+
+@media(min-width:761px) and (max-width:1040px){
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-grid{grid-template-columns:.9fr 1.1fr;gap:18px}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero h1{font-size:clamp(40px,5.4vw,58px)}
+ body:not(.preview-open) #hero:not(.setup-mode) .stage{max-height:520px}
+}
+@media(max-width:760px){
+ body:not(.preview-open) #hero:not(.setup-mode){padding:16px 0}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-grid{display:block;position:relative;min-height:calc(100svh - 32px);padding-top:7vh}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-copy{position:relative;z-index:2;width:72%;max-width:480px}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero h1{font-size:clamp(34px,8vw,56px);margin:12px 0}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-lead{font-size:13px;line-height:1.45;max-width:340px}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-cta{margin-top:18px}
+ body:not(.preview-open) #hero:not(.setup-mode) .stats{gap:14px;margin-top:22px}
+ body:not(.preview-open) #hero:not(.setup-mode) .stats b{font-size:20px}
+ body:not(.preview-open) #hero:not(.setup-mode) .stats span{font-size:10px}
+ body:not(.preview-open) #hero:not(.setup-mode) .note-tag{display:none}
+ body:not(.preview-open) #hero:not(.setup-mode) .stage{position:absolute;right:-8%;bottom:0;width:62vw;height:62vw;max-height:330px;opacity:.92}
+}
+@media(max-width:420px){
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-copy{width:78%}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero h1{font-size:clamp(32px,8.5vw,42px)}
+ body:not(.preview-open) #hero:not(.setup-mode) .hero-lead{max-width:270px}
+ body:not(.preview-open) #hero:not(.setup-mode) .stats>div:last-child{display:none}
+ body:not(.preview-open) #hero:not(.setup-mode) .stage{width:66vw;height:66vw;right:-12%}
+}
