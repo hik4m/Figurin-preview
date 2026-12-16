@@ -22,6 +22,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300..700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -72,14 +75,12 @@
       <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" />
      </svg>
     </div>
-    <div class="wrap hero-grid">
+    <div id="landingContent"><div class="wrap hero-grid">
      <div class="hero-copy">
       <span class="eyebrow">MY FIGURIN · Figur anime kolektor</span>
       <h1 class="stagger go" id="heroTitle"><span style="--i:0">Koleksi favoritmu,</span> <span style="--i:1">sekarang</span> <span style="--i:2"><span class="shimmer">lebih dekat.</span></span></h1>
       <p class="hero-lead">Figur anime pilihan dari UMKM Indonesia, dikurasi untuk kolektor. Dari seri harian sampai edisi terbatas, semuanya dikemas aman dan siap dikirim ke rumahmu.</p>
-      <div class="hero-cta">
-       <a class="btn btn-primary magnetic" href="#koleksi" data-scroll>Jelajahi Figur</a> <a class="btn btn-ghost magnetic" href="#koleksi" data-scroll>Koleksi Terbaru</a>
-      </div>
+      <div class="hero-cta"><button class="btn btn-primary magnetic" id="startPreview">Mulai Preview <span aria-hidden="true">↗</span></button></div>
       <div class="stats">
        <div>
         <b>1.200+</b><span>kolektor aktif</span>
@@ -98,6 +99,61 @@
       <div class="fallback" aria-hidden="true" id="fallback"></div>
       <p class="stage-hint" hidden>Seret untuk memutar 360° · Klik mata untuk berkedip</p>
      </div>
+    </div></div>
+    <div class="wizard wizard-full" id="setupWizard" hidden>
+     <div class="wizard-topline"><span class="eyebrow">MY FIGURIN · PREVIEW SETUP</span><span class="wizard-step-counter" id="wizardCounter">STEP 01 / 04</span></div>
+     <div class="wizard-progress" role="group" aria-label="Tahapan konfigurasi">
+      <button class="wizard-step is-active" data-wstep="1" aria-current="step"><span>01</span><b>Palette</b><small>Warna & mode</small></button>
+      <button class="wizard-step" data-wstep="2"><span>02</span><b>Typography</b><small>Sistem tipografi</small></button>
+      <button class="wizard-step" data-wstep="3"><span>03</span><b>Animation</b><small>Motion A-G</small></button>
+      <button class="wizard-step" data-wstep="4"><span>04</span><b>Review</b><small>Konfirmasi pilihan</small></button>
+     </div>
+     <section class="wizard-panel is-active" data-wpanel="1">
+      <div class="wizard-panel-head"><div><span class="eyebrow">STEP 01 / 04</span><h2>Pilih color palette</h2><p>Tentukan identitas visual My Figurin. Semua palette tersedia dalam Light dan Dark Mode.</p></div><span class="wizard-count">8 palettes</span></div>
+      <div class="wizard-palettes" id="cfgPal"></div>
+      <div class="wizard-options">
+       <div><h4>Appearance mode</h4><div class="seg"><button data-cfg="mode" data-val="light">Light</button><button data-cfg="mode" data-val="dark">Dark</button></div></div>
+       <div><h4>Gradient style</h4><div class="seg"><button data-cfg="gradient" data-val="on">Gradient</button><button data-cfg="gradient" data-val="off">Non-gradient</button></div></div>
+      </div>
+      <div class="wizard-actions"><button class="btn btn-ghost" id="exitWizard">← Kembali ke landing</button><button class="btn btn-primary" data-next-step="2">Lanjut ke Typography →</button></div>
+     </section>
+     <section class="wizard-panel" data-wpanel="2" hidden>
+      <div class="wizard-panel-head"><div><span class="eyebrow">STEP 02 / 04</span><h2>Bangun sistem tipografi</h2><p>Pilih keluarga font dan ketebalan untuk setiap role. Kamu bisa mengombinasikan font secara bebas.</p></div><span class="wizard-count">4 font roles</span></div>
+      <div class="wizard-font-grid">
+       <label><span>Display / Heading</span><select class="sel" data-sel="font.heading" id="selH"></select><small>Hero, judul halaman, dan nama produk.</small><select class="sel weight-select" data-sel="weight.heading" aria-label="Heading font weight"></select></label>
+       <label><span>Body</span><select class="sel" data-sel="font.body" id="selB"></select><small>Deskripsi, navigasi, formulir, dan paragraf.</small><select class="sel weight-select" data-sel="weight.body" aria-label="Body font weight"></select></label>
+       <label><span>Decorative / Accent</span><select class="sel" data-sel="font.accent" id="selA"></select><small>Badge, label promo, highlight, dan aksen.</small><select class="sel weight-select" data-sel="weight.accent" aria-label="Decorative font weight"></select></label>
+       <label><span>Monospace</span><select class="sel" data-sel="font.mono" id="selM"></select><small>SKU, kode produk, dan metadata teknis.</small><select class="sel weight-select" data-sel="weight.mono" aria-label="Monospace font weight"></select></label>
+      </div>
+      <div class="wizard-type-sample" id="wizardTypeSample"><span>NEW DROP · EDISI 01</span><h3>Koleksi favoritmu, sekarang lebih dekat.</h3><p>Figur anime pilihan untuk kolektor. Pilih font yang nyaman dibaca.</p><code>SKU FG-0420-A · 1/7</code></div>
+      <div class="wizard-actions"><button class="btn btn-ghost" data-prev-step="1">← Previous</button><button class="btn btn-primary" data-next-step="3">Next · Animation →</button></div>
+     </section>
+     <section class="wizard-panel" data-wpanel="3" hidden>
+      <div class="wizard-panel-head"><div><span class="eyebrow">STEP 03 / 04</span><h2>Atur motion system</h2><p>Pilih animasi utama dari setiap kategori A-G, lalu sesuaikan karakter gerak seluruh antarmuka.</p></div><span class="wizard-count">7 categories · 64 animations</span></div>
+      <div class="wizard-motion-grid">
+       <label><b>A · Entrance</b><select class="sel" data-sel="sel.entrance" id="selEn"></select><small>Bagaimana elemen memasuki layar.</small></label>
+       <label><b>B · Hover & Pointer</b><select class="sel" data-sel="sel.hover" id="selHo"></select><small>Respons pada pointer dan hover.</small></label>
+       <label><b>C · Micro Interactions</b><select class="sel" data-sel="sel.micro" id="selMi"></select><small>Feedback untuk klik dan aksi kecil.</small></label>
+       <label><b>D · Loading</b><select class="sel" data-sel="sel.loading" id="selLo"></select><small>Animasi saat konten menunggu.</small></label>
+       <label><b>E · Text</b><select class="sel" data-sel="sel.text" id="selTx"></select><small>Gerak untuk teks dan heading.</small></label>
+       <label><b>F · Page Transition</b><select class="sel" data-sel="sel.transition" id="selTr"></select><small>Transisi antarhalaman dan section.</small></label>
+       <label><b>G · 3D Character</b><select class="sel" data-sel="sel.character" id="selCh"></select><small>Gerakan karakter figur 3D.</small></label>
+      </div>
+      <div class="wizard-motion-settings">
+       <label>Duration<div class="seg"><button data-cfg="dur" data-val="fast">Fast</button><button data-cfg="dur" data-val="normal">Normal</button><button data-cfg="dur" data-val="slow">Slow</button></div></label>
+       <label>Intensity<div class="seg"><button data-cfg="int" data-val="subtle">Subtle</button><button data-cfg="int" data-val="medium">Medium</button><button data-cfg="int" data-val="strong">Strong</button></div></label>
+       <label>Easing<select class="sel" data-sel="ease"><option value="linear">Linear</option><option value="ease">Ease</option><option value="ease-in">Ease In</option><option value="ease-out">Ease Out</option><option value="ease-in-out">Ease In Out</option><option value="spring">Spring</option></select></label>
+       <label>Trigger<select class="sel" data-sel="trig"><option value="on-load">On Load</option><option value="on-scroll">On Scroll</option><option value="on-hover">On Hover</option><option value="on-click">On Click</option><option value="continuous">Continuous</option></select></label>
+       <label>Reduced motion<div class="seg"><button data-cfg="reduce" data-val="false">Off</button><button data-cfg="reduce" data-val="true">On</button></div></label>
+      </div>
+      <div class="wizard-actions"><button class="btn btn-ghost" data-prev-step="2">← Previous</button><button class="btn btn-primary" data-next-step="4">Review pilihan →</button></div>
+     </section>
+     <section class="wizard-panel" data-wpanel="4" hidden>
+      <div class="wizard-panel-head"><div><span class="eyebrow">STEP 04 / 04</span><h2>Review pilihanmu</h2><p>Periksa seluruh konfigurasi sebelum membuka website preview. Kamu masih bisa kembali dan mengubah apa pun.</p></div><span class="wizard-count">Final review</span></div>
+      <div class="review-summary" id="reviewSummary"></div>
+      <div class="wizard-review-note"><span>✦</span><p>Sudah yakin dengan pilihanmu? Tekan tombol di bawah untuk menerapkan konfigurasi dan membuka storefront My Figurin.</p></div>
+      <div class="wizard-actions"><button class="btn btn-ghost" data-prev-step="3">← Previous</button><button class="btn btn-primary btn-xl" id="finishSetup">Fix pilihan & buka website preview ↗</button></div>
+     </section>
     </div>
    </section>
    <!-- ============ PALET ============ -->
@@ -500,15 +556,7 @@
       </div>
       <p>Every choice is independent. The preview is a small working storefront driven by your selection.</p>
      </div>
-     <div class="wizard" id="setupWizard">
-<div class="wizard-progress" role="group" aria-label="Tahapan konfigurasi">
-<button class="wizard-step is-active" data-wstep="1" aria-current="step"><span>01</span><b>Palette</b><small>Warna & mode</small></button><button class="wizard-step" data-wstep="2"><span>02</span><b>Typography</b><small>4 role font</small></button><button class="wizard-step" data-wstep="3"><span>03</span><b>Animation</b><small>Kategori A sampai G</small></button>
-</div>
-<section class="wizard-panel is-active" data-wpanel="1"><div class="wizard-panel-head"><div><span class="eyebrow">STEP 01 / 03</span><h3>Pilih identitas warna</h3><p>Tentukan palette, appearance mode, dan gaya gradient untuk seluruh storefront.</p></div><span class="wizard-count">7 palettes</span></div><h4 class="wizard-label">Color palette</h4><div class="wizard-palettes" id="cfgPal"></div><div class="wizard-options"><div><h4>Appearance mode</h4><div class="seg"><button data-cfg="mode" data-val="light">Light</button><button data-cfg="mode" data-val="dark">Dark</button></div></div><div><h4>Gradient style</h4><div class="seg"><button data-cfg="gradient" data-val="on">Gradient</button><button data-cfg="gradient" data-val="off">Non-gradient</button></div></div></div><div class="wizard-actions"><span>Perubahan langsung diterapkan ke sistem desain.</span><button class="btn btn-primary" data-next-step="2">Lanjut ke Typography →</button></div></section>
-<section class="wizard-panel" data-wpanel="2" hidden><div class="wizard-panel-head"><div><span class="eyebrow">STEP 02 / 03</span><h3>Atur sistem tipografi</h3><p>Pilih font untuk setiap peran. Keempatnya bisa memakai keluarga font yang berbeda.</p></div><span class="wizard-count">4 font roles</span></div><div class="wizard-font-grid"><label>Display / Heading<select class="sel" data-sel="font.heading" id="selH"></select><small>Judul hero, heading halaman, dan nama produk.</small></label><label>Body<select class="sel" data-sel="font.body" id="selB"></select><small>Deskripsi, navigasi, formulir, dan paragraf.</small></label><label>Accent / Decorative<select class="sel" data-sel="font.accent" id="selA"></select><small>Badge, label promo, dan highlight.</small></label><label>Monospace<select class="sel" data-sel="font.mono" id="selM"></select><small>SKU, kode produk, dan data teknis.</small></label></div><div class="wizard-type-sample" id="wizardTypeSample"><span>NEW DROP · EDISI 01</span><h3>Koleksi favoritmu, sekarang lebih dekat.</h3><p>Figur anime pilihan untuk kolektor. Pilih font yang nyaman dibaca.</p><code>SKU FG-0420-A · 1/7</code></div><div class="wizard-actions"><button class="btn btn-ghost" data-prev-step="1">← Kembali</button><button class="btn btn-primary" data-next-step="3">Lanjut ke Animation →</button></div></section>
-<section class="wizard-panel" data-wpanel="3" hidden><div class="wizard-panel-head"><div><span class="eyebrow">STEP 03 / 03</span><h3>Pilih motion system</h3><p>Pilih satu animasi utama dari masing-masing kategori A sampai G. Semua pilihan bisa diubah lagi sebelum preview.</p></div><span class="wizard-count">7 categories · 64 animations</span></div><div class="wizard-motion-grid"><label><b>A · Entrance</b><select class="sel" data-sel="sel.entrance" id="selEn"></select><small>Bagaimana konten muncul.</small></label><label><b>B · Hover & Pointer</b><select class="sel" data-sel="sel.hover" id="selHo"></select><small>Respons saat pointer diarahkan.</small></label><label><b>C · Micro Interactions</b><select class="sel" data-sel="sel.micro" id="selMi"></select><small>Feedback untuk klik dan aksi kecil.</small></label><label><b>D · Loading</b><select class="sel" data-sel="sel.loading" id="selLo"></select><small>Indikator saat menunggu.</small></label><label><b>E · Text</b><select class="sel" data-sel="sel.text" id="selTx"></select><small>Gerakan pada teks dan heading.</small></label><label><b>F · Page Transition</b><select class="sel" data-sel="sel.transition" id="selTr"></select><small>Perpindahan antarhalaman.</small></label><label><b>G · 3D Character</b><select class="sel" data-sel="sel.character" id="selCh"></select><small>Perilaku figur 3D.</small></label></div><div class="wizard-motion-settings"><label>Duration<div class="seg"><button data-cfg="dur" data-val="fast">Fast</button><button data-cfg="dur" data-val="normal">Normal</button><button data-cfg="dur" data-val="slow">Slow</button></div></label><label>Intensity<div class="seg"><button data-cfg="int" data-val="subtle">Subtle</button><button data-cfg="int" data-val="medium">Medium</button><button data-cfg="int" data-val="strong">Strong</button></div></label><label>Easing<select class="sel" data-sel="ease"><option value="linear">Linear</option><option value="ease">Ease</option><option value="ease-in">Ease In</option><option value="ease-out">Ease Out</option><option value="ease-in-out">Ease In Out</option><option value="spring">Spring</option></select></label><label>Trigger<select class="sel" data-sel="trig"><option value="on-load">On Load</option><option value="on-scroll">On Scroll</option><option value="on-hover">On Hover</option><option value="on-click">On Click</option><option value="continuous">Continuous</option></select></label><label>Reduced motion<div class="seg"><button data-cfg="reduce" data-val="false">Off</button><button data-cfg="reduce" data-val="true">On</button></div></label></div><div class="wizard-actions"><button class="btn btn-ghost" data-prev-step="2">← Kembali</button><button class="btn btn-primary btn-xl" id="finishSetup">Selesaikan konfigurasi & buka preview ↗</button></div></section>
-</div>
-<div class="wizard-output" id="wizardOutput" hidden><div class="wizard-output-head"><div><span class="eyebrow">CONFIGURATION COMPLETE</span><h3>Storefront preview</h3><p>Jelajahi halaman toko dengan palette, typography, dan motion pilihanmu.</p></div><button class="btn btn-ghost" id="editSetup">← Edit konfigurasi</button></div><div class="sumchips" id="cfgSummary" style="margin-bottom:20px"></div></div>
+     <div class="wizard-output" id="wizardOutput" hidden><div class="wizard-output-head"><div><span class="eyebrow">CONFIGURATION COMPLETE</span><h3>Storefront preview</h3><p>Konfigurasi sudah diterapkan. Jelajahi halaman dan interaksi website.</p></div><button class="btn btn-ghost" id="editSetup">← Edit konfigurasi</button></div><div class="sumchips" id="cfgSummary" style="margin-bottom:20px"></div></div>
      <div class="cfg-grid" id="storePreview" hidden>
       
       <div>
@@ -521,7 +569,7 @@
           <nav class="pv-n">
            <span class="logo"><span class="logo-mark"></span>MY FIGURIN</span>
            <div class="pv-links">
-            <button data-view="home" aria-current="page">Beranda</button><button data-view="coll">Produk</button><button data-view="auction">Lelang</button><button data-view="cart">Keranjang</button>
+            <button data-view="home" aria-current="page">Beranda</button><button data-view="coll">Detail Produk</button><button data-view="auction">Lelang</button><button data-view="cart">Keranjang</button>
            </div>
            <div class="pv-r">
             <input class="pv-search" placeholder="Cari figur" aria-label="Cari figur"><span class="pv-cart" id="pvCart">
@@ -541,7 +589,7 @@
               <h2 id="pvTitle"></h2>
               <p>Figur anime pilihan dari UMKM Indonesia, dikurasi untuk kolektor.</p>
               <div class="pv-cta">
-               <span class="btn btn-primary">Jelajahi Figur</span><span class="btn btn-ghost">Koleksi Terbaru</span>
+               <button class="btn btn-primary" data-view="coll">Jelajahi Figur</button><button class="btn btn-ghost" data-view="coll">Koleksi Terbaru</button>
               </div>
              </div>
              <div class="pv-stage">
