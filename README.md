@@ -25,6 +25,16 @@ Each palette supports Light and Dark modes. Values explicitly defined in `Color.
 
 Typography presets remain independent from color palette selection.
 
+## Guided Preview Flow
+
+The configurator now uses a three-step setup before revealing the storefront preview:
+
+1. Palette: choose one of seven palettes, Light or Dark mode, and Gradient or Non-gradient styling.
+2. Typography: choose Heading, Body, Accent, and Monospace fonts independently.
+3. Animation: choose one animation from each of the seven A-G categories, then tune duration, intensity, easing, trigger, and reduced motion.
+
+After setup, the preview includes the storefront home/catalog, product detail and purchase action, auction, cart, and a simulated checkout. Cart and auction actions are prototype interactions and do not process real payments or bids.
+
 ## Run Locally
 
 Open `index.html` in a modern browser. The page loads `styles.css` and `app.js` as separate files. Google Fonts and the 3D preview may require an internet connection.
