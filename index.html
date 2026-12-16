@@ -510,70 +510,7 @@
 </div>
 <div class="wizard-output" id="wizardOutput" hidden><div class="wizard-output-head"><div><span class="eyebrow">CONFIGURATION COMPLETE</span><h3>Storefront preview</h3><p>Jelajahi halaman toko dengan palette, typography, dan motion pilihanmu.</p></div><button class="btn btn-ghost" id="editSetup">← Edit konfigurasi</button></div><div class="sumchips" id="cfgSummary" style="margin-bottom:20px"></div></div>
      <div class="cfg-grid" id="storePreview" hidden>
-      <aside class="cfgpanel" aria-label="Legacy configuration controls" hidden>
-       <h4>Color</h4>
-       <div class="pp" id="cfgPal"></div>
-       <div class="crow" style="margin-top:10px">
-        <span>Appearance mode</span>
-        <div class="seg">
-         <button data-cfg="mode" data-val="light">Light</button><button data-cfg="mode" data-val="dark">Dark</button>
-        </div>
-       </div>
-       <h4>Typography</h4>
-       <div class="crow">
-        <span>Heading font</span><select class="sel" data-sel="font.heading" id="selH"></select>
-       </div>
-       <div class="crow">
-        <span>Body font</span><select class="sel" data-sel="font.body" id="selB"></select>
-       </div>
-       <div class="crow">
-        <span>Accent font</span><select class="sel" data-sel="font.accent" id="selA"></select>
-       </div>
-       <div class="crow">
-        <span>Monospace font</span><select class="sel" data-sel="font.mono" id="selM"></select>
-       </div>
-       <h4>Animation</h4>
-       <div class="crow">
-        <span>Entrance</span><select class="sel" data-sel="sel.entrance" id="selEn"></select>
-       </div>
-       <div class="crow">
-        <span>Hover interaction</span><select class="sel" data-sel="sel.hover" id="selHo"></select>
-       </div>
-       <div class="crow">
-        <span>Micro interaction</span><select class="sel" data-sel="sel.micro" id="selMi"></select>
-       </div>
-       <div class="crow">
-        <span>Text animation</span><select class="sel" data-sel="sel.text" id="selTx"></select>
-       </div>
-       <div class="crow">
-        <span>Page transition</span><select class="sel" data-sel="sel.transition" id="selTr"></select>
-       </div>
-       <h4>Motion settings</h4>
-       <div class="crow">
-        <span>Duration</span>
-        <div class="seg">
-         <button data-cfg="dur" data-val="fast">Fast</button><button data-cfg="dur" data-val="normal">Normal</button><button data-cfg="dur" data-val="slow">Slow</button>
-        </div>
-       </div>
-       <div class="crow">
-        <span>Intensity</span>
-        <div class="seg">
-         <button data-cfg="int" data-val="subtle">Subtle</button><button data-cfg="int" data-val="medium">Medium</button><button data-cfg="int" data-val="strong">Strong</button>
-        </div>
-       </div>
-       <div class="crow">
-        <span>Easing</span><select class="sel" data-sel="ease"><option value="linear">Linear</option><option value="ease">Ease</option><option value="ease-in">Ease In</option><option value="ease-out">Ease Out</option><option value="ease-in-out">Ease In Out</option><option value="spring">Spring</option></select>
-       </div>
-       <div class="crow">
-        <span>Trigger</span><select class="sel" data-sel="trig"><option value="on-load">On Load</option><option value="on-scroll">On Scroll</option><option value="on-hover">On Hover</option><option value="on-click">On Click</option><option value="continuous">Continuous</option></select>
-       </div>
-       <div class="crow">
-        <span>Reduced motion</span>
-        <div class="seg">
-         <button data-cfg="reduce" data-val="false">Off</button><button data-cfg="reduce" data-val="true">On</button>
-        </div>
-       </div>
-      </aside>
+      
       <div>
        <div class="pvframe">
         <div class="pvbar">
@@ -657,7 +594,7 @@
               <h3>Kaze Guardian 1/7</h3>
               <p class="muted">Figur PVC 18,5 cm dengan base melayang.</p>
               <p class="price mono" style="margin:12px 0">Rp 459.000</p>
-              <span class="btn btn-primary" data-view="home" role="button" tabindex="0">Kembali ke Beranda</span>
+              <div class="pv-cart-actions"><button class="btn btn-primary" data-pvdetailadd>Beli sekarang · Rp 459.000</button><button class="btn btn-ghost" data-view="home">Kembali ke Beranda</button></div>
              </div>
             </div>
            </div>
