@@ -881,3 +881,10 @@ html[data-palette="cuy"] .wizard-palette,html[data-palette="cuy"] .wizard-step{b
  .wizard-palette{min-height:54px;padding:8px}.wizard-palette b{font-size:11px}
  .review-palette>i{width:26px;height:26px;margin-right:4px}
 }
+
+.pv-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pv-collection-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:14px;border:1px solid var(--pv-b,var(--line));border-radius:16px;background:var(--pv-card,var(--surface));min-width:0}
+.pv-collection-art{display:grid;place-items:center;width:100%;height:120px;border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--pv-s,var(--accent2)),transparent 70%),var(--pv-bg,var(--bg));font-size:52px;color:var(--pv-p,var(--accent))}
+.pv-collection-card p{font-size:13px;color:var(--pv-mu,var(--muted));min-height:38px}
+.pv-collection-card .btn{margin-top:auto}
+@media(max-width:680px){.pv-collection-grid{grid-template-columns:1fr}}
