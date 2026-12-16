@@ -421,7 +421,7 @@ const PAL = {
     dark: { bg: '#171124', panel: '#241A38', card: '#302348', primary: '#A78BFA', secondary: '#F9A8D4', accent: '#C4B5FD', text: '#F5EEFF', muted: '#C2B4D6' } }
 };
 const PKEYS = Object.keys(PAL);
-const TOKS = [['Background', 'bg'], ['Surface', 'panel'], ['Card', 'card'], ['Primary', 'primary'], ['Secondary', 'secondary'], ['Accent', 'accent'], ['Border', 'border'], ['Text', 'text']];
+const TOKS = [['Background', 'bg'], ['Panel', 'panel'], ['Surface / Card', 'card'], ['Primary', 'primary'], ['Secondary', 'secondary'], ['Accent', 'accent'], ['Border', 'border'], ['Text', 'text']];
 function tok(k, m) {
   k = k || CFG.pal; m = m || CFG.mode;
   const b = PAL[k][m];
