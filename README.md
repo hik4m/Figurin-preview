@@ -7,11 +7,11 @@ My Figurin is an anime collectible figure storefront and design-system preview f
 - `index.html`: page structure and content.
 - `styles.css`: all page styles and responsive rules.
 - `app.js`: interactions, animation demos, design-system explorer, and palette data.
-- `Color.txt`: source color and typography tokens for the seven visual themes.
+- `Color.txt`: source color and typography tokens for the eight visual themes.
 
 ## Design Themes
 
-The palette explorer is synchronized with the seven themes in `Color.txt`:
+The palette explorer is synchronized with the eight themes in `Color.txt`:
 
 - Starfall Indigo
 - Berry Cloud
@@ -27,21 +27,16 @@ Typography presets remain independent from color palette selection.
 
 ## Guided Preview Flow
 
-The configurator now uses a three-step setup before revealing the storefront preview:
+The website opens with a full-screen landing page and interactive 3D figure. The user starts the preview setup manually.
 
-1. Palette: choose one of seven palettes, Light or Dark mode, and Gradient or Non-gradient styling.
-2. Typography: choose Heading, Body, Accent, and Monospace fonts independently.
+1. Palette: choose one of eight palettes, Light or Dark mode, and Gradient or Non-gradient styling.
+2. Typography: choose Heading, Body, Decorative, and Monospace fonts independently, including font weights.
 3. Animation: choose one animation from each of the seven A-G categories, then tune duration, intensity, easing, trigger, and reduced motion.
+4. Review: inspect the complete palette, typography, and motion configuration. Previous navigation remains available at every step.
+5. Confirm: apply the configuration and reveal the storefront preview.
 
-After setup, the preview includes the storefront home/catalog, product detail and purchase action, auction, cart, and a simulated checkout. Cart and auction actions are prototype interactions and do not process real payments or bids.
+The storefront preview includes the home page, collection listing, product detail, auction, cart, and simulated checkout. Cart, auction, and checkout actions are prototype interactions and do not process real payments or bids.
 
-## Run Locally
+## Palette additions
 
-Open `index.html` in a modern browser. The page loads `styles.css` and `app.js` as separate files. Google Fonts and the 3D preview may require an internet connection.
-
-## Design Notes
-
-- Keep palette definitions synchronized with `Color.txt`.
-- Preserve exact source color values when updating palette data.
-- Keep typography and motion settings independent from palette selection.
-- Respect reduced-motion preferences and accessible color contrast.
+The original seven palettes from `Color.txt` remain intact. The additional `Cuy Presets` theme adds a paper-inspired neo-brutalist style with notebook lines, teal accents, pastel sticky-note colors, hard-offset shadows, Kalam / Plus Jakarta Sans / Caveat / JetBrains Mono typography recommendations, and complementary Light and Dark modes.
