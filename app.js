@@ -419,13 +419,16 @@ const PAL = {
   lavender: { name: 'Lavender Rose', native: 'light', char: 'Soft violet paired with sakura pink. A gentle, dreamy collector palette.', ref: 'DynaPuff · Quicksand',
     light: { bg: '#FAF7FF', panel: '#F0EAFE', card: '#FFFFFF', primary: '#8B5CF6', secondary: '#F472B6', accent: '#A78BFA', text: '#20182B', muted: '#62536F' },
     dark: { bg: '#171124', panel: '#241A38', card: '#302348', primary: '#A78BFA', secondary: '#F9A8D4', accent: '#C4B5FD', text: '#F5EEFF', muted: '#C2B4D6' } }
+  ,cuy: { name: 'Cuy Presets', native: 'light', char: 'Paper-cutout neo-brutalism: crisp notebook paper, teal ink and pastel sticky notes.', ref: 'Kalam · Plus Jakarta Sans · Caveat · JetBrains Mono',
+    light: { bg: '#FDFDFD', panel: '#F7F9FB', card: '#FFFFFF', primary: '#1F6F78', onPrimary: '#FFFFFF', secondary: '#C4E3E8', onSecondary: '#1D2A44', accent: '#F3C6CF', text: '#1D2A44', muted: '#64748B', border: '#1E293B', paperLine: '#E2E8F0', paperMargin: '#F3C6CF', noteYellow: '#FFF2A8', noteBlue: '#DCEBF7', notePurple: '#EAE0F8', noteGreen: '#D8F0DC', tape: 'rgba(154,198,206,.72)', shadowInk: '2px 2px 0 #1D2A44', shadowInkMd: '3px 4px 0 #1D2A44', shadowNote: '0 3px 8px rgba(29,42,68,.08)', radiusCard: '2px', radiusIcon: '12px' },
+    dark: { bg: '#111B25', panel: '#182733', card: '#213541', primary: '#70C5C9', onPrimary: '#10242A', secondary: '#9AC6CE', onSecondary: '#152A31', accent: '#F0AFC0', text: '#EDF5F6', muted: '#B2C5CA', border: '#49616A', paperLine: '#344B55', paperMargin: '#A86F80', noteYellow: '#62572F', noteBlue: '#29495D', notePurple: '#463858', noteGreen: '#294B3A', tape: 'rgba(112,197,201,.38)', shadowInk: '2px 2px 0 #071116', shadowInkMd: '3px 4px 0 #071116', shadowNote: '0 3px 8px rgba(0,0,0,.24)', radiusCard: '2px', radiusIcon: '12px' } }
 };
 const PKEYS = Object.keys(PAL);
 const TOKS = [['Background', 'bg'], ['Panel', 'panel'], ['Surface / Card', 'card'], ['Primary', 'primary'], ['Secondary', 'secondary'], ['Accent', 'accent'], ['Border', 'border'], ['Text', 'text']];
 function tok(k, m) {
   k = k || CFG.pal; m = m || CFG.mode;
   const b = PAL[k][m];
-  const border = mixHex(b.bg, b.text, m === 'dark' ? .2 : .14);
+  const border = b.border || mixHex(b.bg, b.text, m === 'dark' ? .2 : .14);
   return Object.assign({}, b, { border, onPrimary: b.onPrimary || onColor(b.primary), onSecondary: b.onSecondary || onColor(b.secondary), onAccent: onColor(b.accent) });
 }
 const isFile = (k, m, key) => PAL[k].native === m && FILE_KEYS.includes(key);
@@ -434,6 +437,7 @@ const isFile = (k, m, key) => PAL[k].native === m && FILE_KEYS.includes(key);
 const FONTS = {
   heading: [
     { n: 'Quicksand', w: [300, 400, 500, 600, 700], src: 'file', fb: 'sans-serif', alt: 'Nunito', use: 'Rounded, friendly hero titles and section headings. Pairs well with long product names.' },
+    { n: 'Kalam', w: [300, 400, 700], src: 'add', fb: 'cursive', alt: 'Caveat', use: 'Expressive hand-lettered display font for paper-inspired themes.' },
     { n: 'DynaPuff', w: [400, 500, 600, 700], src: 'file', fb: 'cursive', alt: 'Fredoka', use: 'Chunky, pillowy headlines for drops, promos and playful campaigns.' },
     { n: 'Delius', w: [400], src: 'file', fb: 'cursive', alt: 'Fredoka', use: 'Soft handwritten-style headings for storybook and night-time themes. One weight only.' },
     { n: 'Grandstander', w: [400, 500, 600, 700, 800], src: 'file', fb: 'cursive', alt: 'Fredoka', use: 'Bouncy toy-like headlines with strong weight range. Great for sale banners.' },
@@ -443,6 +447,7 @@ const FONTS = {
   ],
   body: [
     { n: 'M PLUS Rounded 1c', w: [300, 400, 500, 700, 800, 900], src: 'file', fb: 'sans-serif', alt: 'Nunito', use: 'Product descriptions, forms and navigation. Rounded and very readable at 16px.' },
+    { n: 'Plus Jakarta Sans', w: [300, 400, 500, 600, 700, 800], src: 'add', fb: 'sans-serif', alt: 'DM Sans', use: 'Modern, highly readable interface and body font.' },
     { n: 'Quicksand', w: [300, 400, 500, 600, 700], src: 'file', fb: 'sans-serif', alt: 'Nunito', use: 'Light, airy body copy for short descriptions. Keep it at 500 or above for small sizes.' },
     { n: 'Nunito', w: [300, 400, 500, 600, 700, 800], src: 'add', fb: 'sans-serif', alt: 'DM Sans', use: 'Neutral rounded workhorse for long text, reviews and checkout screens.' },
     { n: 'DM Sans', w: [400, 500, 600, 700], src: 'site', fb: 'sans-serif', alt: 'Nunito', use: 'Original concept body font: crisp, geometric and compact for dense interfaces.' },
@@ -450,6 +455,7 @@ const FONTS = {
   ],
   accent: [
     { n: 'DynaPuff', w: [400, 500, 600, 700], src: 'file', fb: 'cursive', alt: 'Fredoka', use: 'Badges, price tags and “NEW” stickers. Use at 12–18px in short bursts.' },
+    { n: 'Caveat', w: [400, 500, 600, 700], src: 'add', fb: 'cursive', alt: 'Kalam', use: 'Handwritten decorative accents, annotations and paper labels.' },
     { n: 'Delius', w: [400], src: 'file', fb: 'cursive', alt: 'Fredoka', use: 'Hand-written labels, captions and collector notes.' },
     { n: 'Grandstander', w: [400, 500, 600, 700, 800], src: 'file', fb: 'cursive', alt: 'Fredoka', use: 'Playful ribbons, countdown labels and limited-edition callouts.' },
     { n: 'Mochiy Pop One', w: [400], src: 'add', fb: 'cursive', alt: 'DynaPuff', use: 'Pop Japanese display lettering for series names and drop banners.' },
@@ -466,7 +472,7 @@ const FONTS = {
 const ROLES = [
   ['heading', 'Display / Heading', 'Hero titles, section headings and large promotional type.'],
   ['body', 'Body', 'Paragraphs, product descriptions, navigation and interface text.'],
-  ['accent', 'Accent / Decorative', 'Expressive labels, anime-style details, badges and special type.'],
+  ['accent', 'Decorative / Accent', 'Expressive labels, anime-style details, badges and special type.'],
   ['mono', 'Monospace', 'Technical labels, metadata, HEX codes and design-system notes.']
 ];
 const SRC_LABEL = { file: 'From Color.txt', site: 'Original concept', add: 'Suggested addition' };
@@ -507,7 +513,7 @@ const getPath = p => p.split('.').reduce((o, k) => o[k], CFG);
 function applyTheme() {
   const t = tok(), s = root.style;
   [['--bg', t.bg], ['--panel', t.panel], ['--surface', t.card], ['--card', t.card], ['--accent', t.primary], ['--accent2', t.secondary], ['--accent3', t.accent],
-   ['--ink', t.text], ['--muted', t.muted], ['--line', t.border], ['--on-accent', t.onPrimary], ['--on-accent2', t.onSecondary], ['--on-accent3', t.onAccent]].forEach(([k, v]) => s.setProperty(k, v));
+   ['--ink', t.text], ['--muted', t.muted], ['--line', t.border], ['--on-accent', t.onPrimary], ['--on-accent2', t.onSecondary], ['--on-accent3', t.onAccent], ['--paper-line', t.paperLine || t.border], ['--paper-margin', t.paperMargin || t.secondary], ['--note-yellow', t.noteYellow || t.panel], ['--note-blue', t.noteBlue || t.panel], ['--note-purple', t.notePurple || t.panel], ['--note-green', t.noteGreen || t.panel], ['--tape', t.tape || t.secondary], ['--shadow-ink-sm', t.shadowInk || '0 2px 8px rgba(0,0,0,.08)'], ['--shadow-ink-md', t.shadowInkMd || '0 4px 12px rgba(0,0,0,.1)'], ['--shadow-note', t.shadowNote || '0 3px 8px rgba(0,0,0,.08)'], ['--radius-card', t.radiusCard || '18px'], ['--radius-icon-box', t.radiusIcon || '12px']].forEach(([k, v]) => s.setProperty(k, v));
   root.dataset.mode = CFG.mode; root.dataset.gradient = CFG.gradient; s.colorScheme = CFG.mode;
   if (S.body) updateScene(sceneCols());
 }
@@ -536,7 +542,7 @@ function setCfg(path, val) {
   if (a === 'font') CFG.weight[b] = defW(b, val);
   if (a === 'pal' && !reduce) { pageBlur(); setTimeout(() => { applyTheme(); syncUI(); }, 220); }
   else if (a === 'pal' || a === 'mode' || a === 'gradient') applyTheme();
-  if (a === 'font' || a === 'weight') { applyFonts(); }
+  if (a === 'font' || a === 'weight') { applyFonts(); syncWeightSelects(); }
   if (['dur', 'int', 'ease', 'trig', 'reduce'].includes(a)) { applyMotion(); }
   syncUI(); refreshMD();
   if (a === 'font' || a === 'weight') renderCombo();
@@ -554,11 +560,21 @@ function syncUI() {
   $$('[data-pick]').forEach(b => { const on = CFG.sel[b.dataset.pickCat] === b.dataset.pick; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Selected ✓' : 'Select'; });
   $$('.mcard[data-aid]').forEach(c => c.classList.toggle('is-sel', CFG.sel[c.dataset.cat] === c.dataset.aid));
   const sw = $('#cfgSummary'); if (sw) sw.innerHTML = summaryChips();
-  const sample = $('#wizardTypeSample'); if (sample) { sample.querySelector('h3').style.fontFamily = stack('heading', CFG.font.heading); sample.querySelector('p').style.fontFamily = stack('body', CFG.font.body); sample.querySelector('span').style.fontFamily = stack('accent', CFG.font.accent); sample.querySelector('code').style.fontFamily = stack('mono', CFG.font.mono); }
+  const sample = $('#wizardTypeSample'); if (sample) { sample.querySelector('h3').style.fontFamily = stack('heading', CFG.font.heading); sample.querySelector('h3').style.fontWeight = CFG.weight.heading; sample.querySelector('p').style.fontFamily = stack('body', CFG.font.body); sample.querySelector('p').style.fontWeight = CFG.weight.body; sample.querySelector('span').style.fontFamily = stack('accent', CFG.font.accent); sample.querySelector('code').style.fontFamily = stack('mono', CFG.font.mono); }
 }
 function summaryChips() {
   const A = id => (ANIM.find(a => a.id === id) || {}).name || id;
-  return [PAL[CFG.pal].name, CFG.mode === 'dark' ? 'Dark mode' : 'Light mode', CFG.gradient === 'on' ? 'Gradient' : 'Non-gradient', CFG.font.heading + ' ' + CFG.weight.heading, A(CFG.sel.entrance), A(CFG.sel.hover), A(CFG.sel.micro), A(CFG.sel.text), A(CFG.sel.transition), `${CFG.dur} · ${CFG.int} · ${EASES[CFG.ease][0]}`, CFG.reduce ? 'Reduced motion ON' : 'Reduced motion off'].map(x => `<span>${x}</span>`).join('');
+  return [PAL[CFG.pal].name, CFG.mode === 'dark' ? 'Dark mode' : 'Light mode', CFG.gradient === 'on' ? 'Gradient' : 'Non-gradient',
+    ...ROLES.map(([r,l]) => l + ': ' + CFG.font[r] + ' · ' + CFG.weight[r]),
+    ...MCATS.map(([r,l,n]) => l + ' · ' + n + ': ' + A(CFG.sel[r])),
+    'Duration ' + CFG.dur, 'Intensity ' + CFG.int, 'Easing ' + EASES[CFG.ease][0], 'Trigger ' + TRIGS[CFG.trig], CFG.reduce ? 'Reduced motion ON' : 'Reduced motion off'
+  ].map(x => `<span>${x}</span>`).join('');
+}
+function renderReview() {
+  const A = id => (ANIM.find(a => a.id === id) || {}).name || id, t = tok();
+  const fontRows = ROLES.map(([r,l]) => `<article class="review-card"><small>${l}</small><strong style="font-family:${stack(r,CFG.font[r])};font-weight:${CFG.weight[r]}">${CFG.font[r]}</strong><span>Weight ${CFG.weight[r]}</span></article>`).join('');
+  const motionRows = MCATS.map(([r,l,n]) => `<article class="review-card"><small>${l} · ${n}</small><strong>${A(CFG.sel[r])}</strong><span>${byId(CFG.sel[r])?.desc || ''}</span></article>`).join('');
+  $('#reviewSummary').innerHTML = `<div class="review-section"><div class="review-section-head"><h3>Color palette</h3><span>${PAL[CFG.pal].name}</span></div><div class="review-palette"><i style="background:${t.bg}"></i><i style="background:${t.primary}"></i><i style="background:${t.secondary}"></i><i style="background:${t.accent}"></i><div><b>${PAL[CFG.pal].name}</b><small>${CFG.mode} mode · ${CFG.gradient === 'on' ? 'Gradient' : 'Non-gradient'}</small></div></div></div><div class="review-section"><div class="review-section-head"><h3>Typography system</h3><span>4 roles</span></div><div class="review-grid">${fontRows}</div></div><div class="review-section"><div class="review-section-head"><h3>Motion system</h3><span>Categories A-G</span></div><div class="review-grid">${motionRows}</div><div class="review-motion-meta"><span>${CFG.dur} duration</span><span>${CFG.int} intensity</span><span>${EASES[CFG.ease][0]}</span><span>${TRIGS[CFG.trig]}</span><span>Reduced motion ${CFG.reduce ? 'on' : 'off'}</span></div></div>`;
 }
 document.addEventListener('click', e => {
   const next = e.target.closest('[data-next-step]'); if (next) { showWizardStep(+next.dataset.nextStep); return; }
@@ -1222,12 +1238,16 @@ function downloadMD() {
   const a = document.createElement('a'); a.href = url; a.download = 'DESIGN.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
   mdStatus(`Download of DESIGN.md requested (${MD.split('\n').length} lines). I can't confirm it from inside the page: if no file appears, your browser blocks downloads in embedded previews. Use Copy instead.`, '');
 }
+function syncWeightSelects() {
+  ROLES.forEach(([r]) => { const el = $(`[data-sel="weight.${r}"]`); if (!el) return; const ws = findFont(r, CFG.font[r]).w; el.innerHTML = ws.map(w => `<option value="${w}">${w} · ${WNAME[w] || ''}</option>`).join(''); el.value = String(CFG.weight[r]); });
+}
 function fillSelects() {
-  const f = (id, role) => { $(id).innerHTML = FONTS[role].map(x => `<option>${x.n}</option>`).join(''); };
+  const f = (id, role) => { $(id).innerHTML = FONTS[role].map(x => `<option value="${x.n}">${x.n}</option>`).join(''); };
   f('#selH', 'heading'); f('#selB', 'body'); f('#selA', 'accent'); f('#selM', 'mono');
   const a = (id, c) => { $(id).innerHTML = ANIM.filter(x => x.cat === c).map(x => `<option value="${x.id}">${x.name}</option>`).join(''); };
   a('#selEn', 'entrance'); a('#selHo', 'hover'); a('#selMi', 'micro'); a('#selLo', 'loading'); a('#selTx', 'text'); a('#selTr', 'transition'); a('#selCh', 'character');
   $('#cfgPal').innerHTML = PKEYS.map(k => `<button class="wizard-palette" data-cfg="pal" data-val="${k}" aria-pressed="false"><span class="dots"><i style="background:${PAL[k].light.primary}"></i><i style="background:${PAL[k].light.secondary}"></i><i style="background:${PAL[k].dark.bg}"></i></span><b>${PAL[k].name}</b></button>`).join('');
+  syncWeightSelects();
 }
 function renderSwitch() {
   $('.pal-switch').innerHTML = PKEYS.map(k => `<button data-cfg="pal" data-val="${k}" aria-pressed="false" aria-label="Palette ${PAL[k].name}" title="${PAL[k].name}" style="background:linear-gradient(135deg,${PAL[k].light.primary} 50%,${PAL[k].light.secondary} 50%)"></button>`).join('');
@@ -1236,12 +1256,18 @@ function renderSwitch() {
 /* ---------- guided setup flow ---------- */
 let wizardStep = 1;
 function showWizardStep(n) {
-  wizardStep = Math.max(1, Math.min(3, n));
+  wizardStep = Math.max(1, Math.min(4, n));
   $('[data-wpanel]').forEach(p => { const on = +p.dataset.wpanel === wizardStep; p.hidden = !on; p.classList.toggle('is-active', on); });
   $('[data-wstep]').forEach(b => { const on = +b.dataset.wstep === wizardStep; b.classList.toggle('is-active', on); if (on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
-  $('#setupWizard').scrollIntoView({behavior: CFG.reduce ? 'auto' : 'smooth', block:'start'});
+  $('#wizardCounter').textContent = 'STEP 0' + wizardStep + ' / 04';
+  if (wizardStep === 4) renderReview();
+  syncUI();
+  $('#setupWizard').scrollTo({top:0,behavior:CFG.reduce ? 'auto' : 'smooth'});
 }
 function finishWizard() {
+  if (wizardStep !== 4) return;
+  document.body.classList.add('preview-open');
+  $('#hero').classList.remove('setup-mode');
   $('#setupWizard').hidden = true;
   $('#wizardOutput').hidden = false;
   $('#storePreview').hidden = false;
@@ -1279,6 +1305,8 @@ init3D();
 fillSelects(); renderSwitch(); renderPalettes(); renderMatrix(); renderPresets(); renderTypeGrid(); renderCombo();
 renderMotionGrid(); renderCompare(); renderPreview();
 $('#copyMd').addEventListener('click', copyMD); $('#dlMd').addEventListener('click', downloadMD);
+$('#startPreview').addEventListener('click', () => { $('#hero').classList.add('setup-mode'); $('#landingContent').hidden = true; $('#setupWizard').hidden = false; showWizardStep(1); });
+$('#exitWizard').addEventListener('click', () => { $('#setupWizard').hidden = true; $('#hero').classList.remove('setup-mode'); $('#landingContent').hidden = false; });
 $('#finishSetup').addEventListener('click', finishWizard);
-$('#editSetup').addEventListener('click', () => { $('#wizardOutput').hidden = true; $('#storePreview').hidden = true; $('#export').hidden = true; $('#setupWizard').hidden = false; showWizardStep(1); });
+$('#editSetup').addEventListener('click', () => { document.body.classList.remove('preview-open'); $('#wizardOutput').hidden = true; $('#storePreview').hidden = true; $('#export').hidden = true; $('#hero').classList.add('setup-mode'); $('#landingContent').hidden = true; $('#setupWizard').hidden = false; showWizardStep(4); $('#hero').scrollIntoView({behavior:'auto'}); });
 applyTheme(); applyFonts(); applyMotion(); syncUI(); refreshMD(); verifyFonts();
