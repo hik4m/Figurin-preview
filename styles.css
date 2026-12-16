@@ -916,3 +916,5 @@ html[data-palette="cuy"] .wizard-palette,html[data-palette="cuy"] .wizard-step{b
 }
 
 html[data-palette="cuy"] .btn-primary:hover{background:var(--accent-hover);color:var(--on-accent)}
+
+.pv-cart{border:0;padding:0;cursor:pointer;font:inherit}
