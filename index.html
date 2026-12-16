@@ -113,18 +113,24 @@
      <div class="sec-head">
       <div>
        <span class="eyebrow">01 · Color palettes</span>
-       <h2 id="palet-t">Five palettes, each in light and dark.</h2>
+       <h2 id="palet-t">Seven palettes, each in light and dark.</h2>
       </div>
-      <p>Every palette from Color-1.txt, side by side in both modes. Palette and mode are independent: switching one never resets the other.</p>
+      <p>Every palette from Color.txt, side by side in both modes. Palette and mode are independent: switching one never resets the other.</p>
      </div>
      <div class="modebar">
       <div class="seg" role="group" aria-label="Appearance mode">
        <button data-cfg="mode" data-val="light" aria-pressed="true">Light</button><button data-cfg="mode" data-val="dark" aria-pressed="false">Dark</button>
       </div>
-      <span class="muted" style="font-size:14px">Mode keeps your palette and fonts.</span>
+      <div class="gradient-control">
+       <span>Gradient style</span>
+       <div class="seg" role="group" aria-label="Gradient style">
+        <button data-cfg="gradient" data-val="on" aria-pressed="true">Gradient</button><button data-cfg="gradient" data-val="off" aria-pressed="false">Non-gradient</button>
+       </div>
+      </div>
+      <span class="muted mode-note">Mode and gradient style are independent for all seven palettes.</span>
      </div>
      <div class="pgrid" id="pcards"></div>
-     <h3 class="sub">Compare all five · <span id="mxMode"></span> mode</h3>
+     <h3 class="sub">Compare all seven · <span id="mxMode"></span> mode</h3>
      <div class="mxwrap" id="pmatrix"></div>
     </div>
    </section>
