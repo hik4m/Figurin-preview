@@ -514,7 +514,7 @@ function applyTheme() {
   const t = tok(), s = root.style;
   [['--bg', t.bg], ['--panel', t.panel], ['--surface', t.card], ['--card', t.card], ['--accent', t.primary], ['--accent2', t.secondary], ['--accent3', t.accent],
    ['--ink', t.text], ['--muted', t.muted], ['--line', t.border], ['--on-accent', t.onPrimary], ['--on-accent2', t.onSecondary], ['--on-accent3', t.onAccent], ['--paper-line', t.paperLine || t.border], ['--paper-margin', t.paperMargin || t.secondary], ['--note-yellow', t.noteYellow || t.panel], ['--note-blue', t.noteBlue || t.panel], ['--note-purple', t.notePurple || t.panel], ['--note-green', t.noteGreen || t.panel], ['--tape', t.tape || t.secondary], ['--shadow-ink-sm', t.shadowInk || '0 2px 8px rgba(0,0,0,.08)'], ['--shadow-ink-md', t.shadowInkMd || '0 4px 12px rgba(0,0,0,.1)'], ['--shadow-note', t.shadowNote || '0 3px 8px rgba(0,0,0,.08)'], ['--radius-card', t.radiusCard || '18px'], ['--radius-icon-box', t.radiusIcon || '12px']].forEach(([k, v]) => s.setProperty(k, v));
-  root.dataset.mode = CFG.mode; root.dataset.gradient = CFG.gradient; s.colorScheme = CFG.mode;
+  root.dataset.mode = CFG.mode; root.dataset.gradient = CFG.gradient; root.dataset.palette = CFG.pal; s.colorScheme = CFG.mode;
   if (S.body) updateScene(sceneCols());
 }
 function sceneCols() { const t = tok(); return { accent: t.primary, accent2: t.secondary, surface: t.card }; }
