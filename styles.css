@@ -718,3 +718,40 @@ h1,h2,h3,h4{font-weight:var(--fw-head)}
   .tabs [role=tab]{padding:9px 12px;font-size:13.5px}
 }
 @media (max-width:99999px){.pv .pv-cart{width:20px;height:20px;position:static;display:grid;place-items:center;background:var(--pv-s);color:var(--pv-ons);font-size:10px;font-weight:700;border-radius:50%}}
+
+.gradient-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:600}
+.gradient-control .seg button{border:0;background:none;color:var(--muted);padding:9px 16px;border-radius:999px;font-weight:600;cursor:pointer;transition:background-color calc(var(--t-micro)*var(--m)),color calc(var(--t-micro)*var(--m))}
+.gradient-control .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.mode-note{font-size:14px}
+
+/* ---------- global gradient style toggle ---------- */
+/* Non-gradient mode removes gradient fills, masks and text treatments across every palette. */
+html[data-gradient="off"] *,
+html[data-gradient="off"] *::before,
+html[data-gradient="off"] *::after {
+  background-image: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+html[data-gradient="off"] .shimmer,
+html[data-gradient="off"] .tx.shim,
+html[data-gradient="off"] #pvTitle.shim {
+  color: var(--accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  animation: none !important;
+}
+html[data-gradient="off"] .logo-mark,
+html[data-gradient="off"] .orb,
+html[data-gradient="off"] .tilt-demo,
+html[data-gradient="off"] .fx-glow,
+html[data-gradient="off"] .fx-bglow,
+html[data-gradient="off"] .pv-glow {
+  background-color: var(--accent) !important;
+}
+html[data-gradient="off"] .deco,
+html[data-gradient="off"] .deco::before,
+html[data-gradient="off"] .deco::after {
+  background-color: transparent !important;
+}
