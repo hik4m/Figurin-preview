@@ -482,7 +482,8 @@ const PRESETS = [
   { n: 'Firefly Storybook', o: 'file', f: { heading: 'Delius', body: 'Quicksand', accent: 'Mochiy Pop One', mono: 'JetBrains Mono' } },
   { n: 'Bounce Pop', o: 'file', f: { heading: 'Grandstander', body: 'M PLUS Rounded 1c', accent: 'DynaPuff', mono: 'DM Mono' } },
   { n: 'Tokyo Soft', o: 'add', f: { heading: 'Zen Maru Gothic', body: 'Zen Maru Gothic', accent: 'Mochiy Pop One', mono: 'IBM Plex Mono' } },
-  { n: 'Arcade Collector', o: 'add', f: { heading: 'Fredoka', body: 'Nunito', accent: 'Bagel Fat One', mono: 'Space Mono' } }
+  { n: 'Arcade Collector', o: 'add', f: { heading: 'Fredoka', body: 'Nunito', accent: 'Bagel Fat One', mono: 'Space Mono' } },
+  { n: 'Cuy Paper Notes', o: 'add', f: { heading: 'Kalam', body: 'Plus Jakarta Sans', accent: 'Caveat', mono: 'JetBrains Mono' } }
 ];
 const findFont = (role, n) => FONTS[role].find(f => f.n === n) || FONTS[role][0];
 const stack = (role, n) => { const f = findFont(role, n); return `'${f.n}',${f.fb}`; };
