@@ -554,12 +554,16 @@ function syncUI() {
   $$('[data-pick]').forEach(b => { const on = CFG.sel[b.dataset.pickCat] === b.dataset.pick; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Selected ✓' : 'Select'; });
   $$('.mcard[data-aid]').forEach(c => c.classList.toggle('is-sel', CFG.sel[c.dataset.cat] === c.dataset.aid));
   const sw = $('#cfgSummary'); if (sw) sw.innerHTML = summaryChips();
+  const sample = $('#wizardTypeSample'); if (sample) { sample.querySelector('h3').style.fontFamily = stack('heading', CFG.font.heading); sample.querySelector('p').style.fontFamily = stack('body', CFG.font.body); sample.querySelector('span').style.fontFamily = stack('accent', CFG.font.accent); sample.querySelector('code').style.fontFamily = stack('mono', CFG.font.mono); }
 }
 function summaryChips() {
   const A = id => (ANIM.find(a => a.id === id) || {}).name || id;
   return [PAL[CFG.pal].name, CFG.mode === 'dark' ? 'Dark mode' : 'Light mode', CFG.gradient === 'on' ? 'Gradient' : 'Non-gradient', CFG.font.heading + ' ' + CFG.weight.heading, A(CFG.sel.entrance), A(CFG.sel.hover), A(CFG.sel.micro), A(CFG.sel.text), A(CFG.sel.transition), `${CFG.dur} · ${CFG.int} · ${EASES[CFG.ease][0]}`, CFG.reduce ? 'Reduced motion ON' : 'Reduced motion off'].map(x => `<span>${x}</span>`).join('');
 }
 document.addEventListener('click', e => {
+  const next = e.target.closest('[data-next-step]'); if (next) { showWizardStep(+next.dataset.nextStep); return; }
+  const prev = e.target.closest('[data-prev-step]'); if (prev) { showWizardStep(+prev.dataset.prevStep); return; }
+  const step = e.target.closest('[data-wstep]'); if (step) { showWizardStep(+step.dataset.wstep); return; }
   const b = e.target.closest('[data-cfg]'); if (b) { setCfg(b.dataset.cfg, parseVal(b.dataset.val)); return; }
   const u = e.target.closest('[data-usepal]'); if (u) { const [k, m] = u.dataset.usepal.split(':'); const modeChanged = CFG.mode !== m; CFG.mode = m; setCfg('pal', k); if (modeChanged) { applyTheme(); renderMatrix(); } syncUI(); return; }
   const mb = e.target.closest('#modeBtn'); if (mb) { setCfg('mode', CFG.mode === 'light' ? 'dark' : 'light'); }
@@ -1094,14 +1098,21 @@ function pvArm() {
 }
 function rearmPreview(play) { if (!$('#pvShop')) return; pvArm(); if (play) { runPreviewEntrance(); } if (play === true) { /* entrance changed */ } $$('[data-excat]').forEach(h => { const a = byId(h.dataset.aid); if (DEMO[a.id].run) armDemo(h, a); }); }
 /* preview views + page transition */
-let pvView = 'home', pvBusy = false;
+let pvView = 'home', pvBusy = false, pvCartCount = 0, pvCartTotal = 0;
+function updatePvCart() {
+  const money = new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(pvCartTotal);
+  const label = $('#pvCartLabel'), desc = $('#pvCartDesc'), total = $('#pvCartTotal'), checkout = $('#pvCheckoutTotal');
+  if (label) label.textContent = pvCartCount ? pvCartCount + ' item di keranjang' : 'Keranjang kamu masih kosong.';
+  if (desc) desc.textContent = pvCartCount ? 'Item pilihanmu siap dilanjutkan ke checkout.' : 'Tambahkan figur dari halaman produk untuk mulai belanja.';
+  if (total) total.textContent = money; if (checkout) checkout.textContent = money;
+}
 function goView(v, force) {
-  if (v === pvView || pvBusy) return; const A = $(`.pv-view[data-v=${pvView}]`), B = $(`.pv-view[data-v=${v}]`), box = $('#pvViews');
+  if (v === pvView || pvBusy) return; const A = $(`.pv-view[data-v=${pvView}]`), B = $(`.pv-view[data-v=${v}]`), box = $('#pvViews'); if (!A || !B) return;
   $$('[data-view]').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === v));
   let id = CFG.sel.transition; if (['scroll-based-reveal', 'depth-parallax'].includes(id)) id = 'fade-transition';
-  if (mo().rm) { A.style.display = 'none'; B.style.display = 'flex'; pvView = v; return; }
+  if (mo().rm) { A.style.display = 'none'; B.style.display = 'flex'; pvView = v; updatePvCart(); return; }
   pvBusy = true; box.style.minHeight = A.offsetHeight + 'px'; box.classList.add('trans');
-  runTrans(id, A, B, () => { box.classList.remove('trans'); box.style.minHeight = ''; A.style.display = 'none'; pvView = v; pvBusy = false; if (v === 'home') box.scrollIntoView({ block: 'nearest' }); });
+  runTrans(id, A, B, () => { box.classList.remove('trans'); box.style.minHeight = ''; A.style.display = 'none'; pvView = v; pvBusy = false; updatePvCart(); if (v === 'home') box.scrollIntoView({ block: 'nearest' }); });
 }
 /* scroll-driven page transitions (scroll-based reveal / depth parallax) */
 function pvScroll() {
@@ -1113,12 +1124,14 @@ addEventListener('scroll', () => { requestAnimationFrame(pvScroll); }, { passive
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]'); if (v) { goView(v.dataset.view); return; }
   const add = e.target.closest('.padd'); if (add) {
-    const card = add.closest('.pcx'), n = $('#pvCartN'); n.textContent = +n.textContent + 1;
+    const card = add.closest('.pcx'), n = $('#pvCartN'); pvCartCount++; pvCartTotal += +(add.dataset.price || 459000); n.textContent = pvCartCount; updatePvCart();
     MIC[CFG.sel.micro]({ btn: add, heart: $('.heart', card), toggle: add, check: add, input: $('.pv-search'), host: $('.pvsite'), cart: $('#pvCart') });
     if (CFG.sel.micro !== 'cart-feedback') { const lab = $('.lab', add); }
     return;
   }
   const hh = e.target.closest('#pvShop .heart'); if (hh) { MIC['heart-pop']({ heart: hh, btn: hh }); return; }
+  const bid = e.target.closest('[data-bid]'); if (bid) { toast('Bid demo diajukan untuk ' + bid.dataset.bid); bid.textContent = 'Bid terkirim ✓'; bid.disabled = true; return; }
+  const order = e.target.closest('#pvPlaceOrder'); if (order) { $('#pvOrderStatus').textContent = 'Pesanan demo berhasil dibuat. Tidak ada transaksi nyata.'; return; }
   const rb = e.target.closest('[data-pvplay]'); if (rb) { const k = rb.dataset.pvplay; if (k === 'entrance') runPreviewEntrance(); if (k === 'text') runPreviewText(); if (k === 'trans') goView(pvView === 'home' ? 'coll' : 'home'); }
 });
 
@@ -1212,13 +1225,29 @@ function fillSelects() {
   const f = (id, role) => { $(id).innerHTML = FONTS[role].map(x => `<option>${x.n}</option>`).join(''); };
   f('#selH', 'heading'); f('#selB', 'body'); f('#selA', 'accent'); f('#selM', 'mono');
   const a = (id, c) => { $(id).innerHTML = ANIM.filter(x => x.cat === c).map(x => `<option value="${x.id}">${x.name}</option>`).join(''); };
-  a('#selEn', 'entrance'); a('#selHo', 'hover'); a('#selMi', 'micro'); a('#selTx', 'text'); a('#selTr', 'transition');
-  $('#cfgPal').innerHTML = PKEYS.map(k => `<button data-cfg="pal" data-val="${k}" aria-pressed="false"><span class="dots"><i style="background:${PAL[k].light.primary}"></i><i style="background:${PAL[k].light.secondary}"></i><i style="background:${PAL[k].dark.bg}"></i></span>${PAL[k].name}</button>`).join('');
+  a('#selEn', 'entrance'); a('#selHo', 'hover'); a('#selMi', 'micro'); a('#selLo', 'loading'); a('#selTx', 'text'); a('#selTr', 'transition'); a('#selCh', 'character');
+  $('#cfgPal').innerHTML = PKEYS.map(k => `<button class="wizard-palette" data-cfg="pal" data-val="${k}" aria-pressed="false"><span class="dots"><i style="background:${PAL[k].light.primary}"></i><i style="background:${PAL[k].light.secondary}"></i><i style="background:${PAL[k].dark.bg}"></i></span><b>${PAL[k].name}</b></button>`).join('');
 }
 function renderSwitch() {
   $('.pal-switch').innerHTML = PKEYS.map(k => `<button data-cfg="pal" data-val="${k}" aria-pressed="false" aria-label="Palette ${PAL[k].name}" title="${PAL[k].name}" style="background:linear-gradient(135deg,${PAL[k].light.primary} 50%,${PAL[k].light.secondary} 50%)"></button>`).join('');
 }
 
+/* ---------- guided setup flow ---------- */
+let wizardStep = 1;
+function showWizardStep(n) {
+  wizardStep = Math.max(1, Math.min(3, n));
+  $('[data-wpanel]').forEach(p => { const on = +p.dataset.wpanel === wizardStep; p.hidden = !on; p.classList.toggle('is-active', on); });
+  $('[data-wstep]').forEach(b => { const on = +b.dataset.wstep === wizardStep; b.classList.toggle('is-active', on); if (on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  $('#setupWizard').scrollIntoView({behavior: CFG.reduce ? 'auto' : 'smooth', block:'start'});
+}
+function finishWizard() {
+  $('#setupWizard').hidden = true;
+  $('#wizardOutput').hidden = false;
+  $('#storePreview').hidden = false;
+  $('#export').hidden = false;
+  syncUI(); refreshMD();
+  $('#storePreview').scrollIntoView({behavior: CFG.reduce ? 'auto' : 'smooth', block:'start'});
+}
 /* ---------- wire up ---------- */
 renderShop();
 document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => replay(b.dataset.replay)));
@@ -1249,4 +1278,6 @@ init3D();
 fillSelects(); renderSwitch(); renderPalettes(); renderMatrix(); renderPresets(); renderTypeGrid(); renderCombo();
 renderMotionGrid(); renderCompare(); renderPreview();
 $('#copyMd').addEventListener('click', copyMD); $('#dlMd').addEventListener('click', downloadMD);
+$('#finishSetup').addEventListener('click', finishWizard);
+$('#editSetup').addEventListener('click', () => { $('#wizardOutput').hidden = true; $('#storePreview').hidden = true; $('#export').hidden = true; $('#setupWizard').hidden = false; showWizardStep(1); });
 applyTheme(); applyFonts(); applyMotion(); syncUI(); refreshMD(); verifyFonts();
