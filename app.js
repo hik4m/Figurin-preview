@@ -486,7 +486,7 @@ const WNAME = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 50
 
 /* ---------- the one configuration object ---------- */
 const CFG = {
-  pal: 'starfall', mode: 'light',
+  pal: 'starfall', mode: 'light', gradient: 'on',
   font: { heading: 'Quicksand', body: 'M PLUS Rounded 1c', accent: 'DynaPuff', mono: 'JetBrains Mono' },
   weight: { heading: 700, body: 500, accent: 700, mono: 500 },
   sel: { entrance: 'fade-up', hover: '3d-tilt', micro: 'cart-feedback', text: 'word-reveal', transition: 'fade-transition', loading: 'skeleton-shimmer', character: 'idle-breathing' },
@@ -508,7 +508,7 @@ function applyTheme() {
   const t = tok(), s = root.style;
   [['--bg', t.bg], ['--panel', t.panel], ['--surface', t.card], ['--card', t.card], ['--accent', t.primary], ['--accent2', t.secondary], ['--accent3', t.accent],
    ['--ink', t.text], ['--muted', t.muted], ['--line', t.border], ['--on-accent', t.onPrimary], ['--on-accent2', t.onSecondary], ['--on-accent3', t.onAccent]].forEach(([k, v]) => s.setProperty(k, v));
-  root.dataset.mode = CFG.mode; s.colorScheme = CFG.mode;
+  root.dataset.mode = CFG.mode; root.dataset.gradient = CFG.gradient; s.colorScheme = CFG.mode;
   if (S.body) updateScene(sceneCols());
 }
 function sceneCols() { const t = tok(); return { accent: t.primary, accent2: t.secondary, surface: t.card }; }
@@ -535,7 +535,7 @@ function setCfg(path, val) {
   if (b) CFG[a][b] = val; else CFG[a] = val;
   if (a === 'font') CFG.weight[b] = defW(b, val);
   if (a === 'pal' && !reduce) { pageBlur(); setTimeout(() => { applyTheme(); syncUI(); }, 220); }
-  else if (a === 'pal' || a === 'mode') applyTheme();
+  else if (a === 'pal' || a === 'mode' || a === 'gradient') applyTheme();
   if (a === 'font' || a === 'weight') { applyFonts(); }
   if (['dur', 'int', 'ease', 'trig', 'reduce'].includes(a)) { applyMotion(); }
   syncUI(); refreshMD();
@@ -557,7 +557,7 @@ function syncUI() {
 }
 function summaryChips() {
   const A = id => (ANIM.find(a => a.id === id) || {}).name || id;
-  return [PAL[CFG.pal].name, CFG.mode === 'dark' ? 'Dark mode' : 'Light mode', CFG.font.heading + ' ' + CFG.weight.heading, A(CFG.sel.entrance), A(CFG.sel.hover), A(CFG.sel.micro), A(CFG.sel.text), A(CFG.sel.transition), `${CFG.dur} · ${CFG.int} · ${EASES[CFG.ease][0]}`, CFG.reduce ? 'Reduced motion ON' : 'Reduced motion off'].map(x => `<span>${x}</span>`).join('');
+  return [PAL[CFG.pal].name, CFG.mode === 'dark' ? 'Dark mode' : 'Light mode', CFG.gradient === 'on' ? 'Gradient' : 'Non-gradient', CFG.font.heading + ' ' + CFG.weight.heading, A(CFG.sel.entrance), A(CFG.sel.hover), A(CFG.sel.micro), A(CFG.sel.text), A(CFG.sel.transition), `${CFG.dur} · ${CFG.int} · ${EASES[CFG.ease][0]}`, CFG.reduce ? 'Reduced motion ON' : 'Reduced motion off'].map(x => `<span>${x}</span>`).join('');
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-cfg]'); if (b) { setCfg(b.dataset.cfg, parseVal(b.dataset.val)); return; }
@@ -1148,7 +1148,7 @@ function buildMD() {
   L('# My Figurin Design System', '', `> Developer handoff generated from the My Figurin Design System Explorer on ${new Date().toISOString().slice(0, 10)}.`, `> Configuration: **${P.name}** · **${CFG.mode} mode** · ${CFG.font.heading} / ${CFG.font.body} / ${CFG.font.accent} / ${CFG.font.mono} · ${sel.en.name} entrance · ${sel.ho.name} hover · ${sel.tr.name} page transition.`, '');
   L('## 1. Design Overview', '', 'My Figurin is an Indonesian online store for anime collectible figures, curated from local small businesses (UMKM) for collectors. The visual language is modern Japanese-inspired and kawaii-soft: premium but approachable.', '',
     '- Anime collectible aesthetic with soft, rounded surfaces (cards 22px, buttons fully rounded).', '- Clean spacing, strong hierarchy and carefully controlled gradients (hero glow only).', '- A 3D collectible figure on a floating, slowly rotating platform is the hero focus.', '- Palette, appearance mode, typography and motion are four independent choices.', '',
-    '| Setting | Selected value |', '|---|---|', `| Color palette | ${P.name} |`, `| Appearance mode | ${CFG.mode} |`, `| Heading font | ${CFG.font.heading} ${CFG.weight.heading} |`, `| Body font | ${CFG.font.body} ${CFG.weight.body} |`, `| Accent font | ${CFG.font.accent} ${CFG.weight.accent} |`, `| Monospace font | ${CFG.font.mono} ${CFG.weight.mono} |`,
+    '| Setting | Selected value |', '|---|---|', `| Color palette | ${P.name} |`, `| Appearance mode | ${CFG.mode} |`, `| Gradient style | ${CFG.gradient === 'on' ? 'Gradient' : 'Non-gradient'} |`, `| Heading font | ${CFG.font.heading} ${CFG.weight.heading} |`, `| Body font | ${CFG.font.body} ${CFG.weight.body} |`, `| Accent font | ${CFG.font.accent} ${CFG.weight.accent} |`, `| Monospace font | ${CFG.font.mono} ${CFG.weight.mono} |`,
     `| Entrance | ${sel.en.name} |`, `| Hover | ${sel.ho.name} |`, `| Micro interaction | ${sel.mi.name} |`, `| Text animation | ${sel.tx.name} |`, `| Page transition | ${sel.tr.name} |`, `| Loading | ${sel.lo.name} |`, `| 3D character behaviour | ${sel.ch.name} |`,
     `| Motion duration | ${CFG.dur} (x${D}) |`, `| Motion intensity | ${CFG.int} (x${I}) |`, `| Easing | ${EASES[CFG.ease][0]} |`, `| Trigger | ${TRIGS[CFG.trig]} |`, `| Reduced motion | ${CFG.reduce ? 'ON' : 'off (follows the visitor\'s system preference in production)'} |`, '');
   L('## 2. Selected Color Palette', '', `**${P.name}**`, '', P.char, '', `- Source: \`Color.txt\` (palette name preserved exactly).`, `- The file defines this palette natively in **${P.native} mode**. Values marked "file" below are copied verbatim; every other value was derived by the design team from the palette to complete the token set.`, `- Typography reference stored with this palette in the file: ${P.ref}. This is a reference only; fonts are selected independently (see section 5).`, '',
