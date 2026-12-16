@@ -1,0 +1,94 @@
+"DESIGN:{Starfall Indigo}"
+:root {
+  /* Anime Figure Store Theme: Shibuya Sky & Rose (LIGHT) */
+  --color-background: #F5F9FF;
+  --color-surface: #FFFFFF;
+  --color-primary-accent: #2563EB;
+  --color-primary-text: #FFFFFF;
+  --color-secondary-accent: #F472B6;
+  --color-secondary-text: #FFFFFF;
+  --color-text: #0F172A;
+
+  /* Typography: Kawaii Bubble */
+  --font-heading: 'Quicksand', sans-serif;
+  --font-body: 'M PLUS Rounded 1c', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+"DESIGN:{Berry Cloud}"
+:root {
+  /* Anime Figure Store Theme: Berry Cloud & Cerulean (LIGHT) */
+  --color-background: #FFF5F8;
+  --color-surface: #FFFFFF;
+  --color-primary-accent: #E11D74;
+  --color-primary-text: #FFFFFF;
+  --color-secondary-accent: #0EA5E9;
+  --color-secondary-text: #FFFFFF;
+  --color-text: #1F1627;
+
+  /* Typography: Kawaii Bubble */
+  --font-heading: 'Quicksand', sans-serif;
+  --font-body: 'M PLUS Rounded 1c', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+"DESIGN:{Firefly Lake}"
+:root {
+  --store-bg: #07151A;
+  --store-card: #0F252C;
+  --store-primary: #34D399;
+  --store-secondary: #BEF264;
+  --store-text: #ECFDF5;
+  --font-heading: 'Delius', cursive;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+"DESIGN:{Scarlet Sakura Pop}"
+:root {
+  /* Anime Figure Store Theme: Scarlet Sakura Pop (LIGHT) */
+  --color-background: #FFF6F8;
+  --color-surface: #FFFFFF;
+  --color-primary-accent: #E11D48;
+  --color-primary-text: #FFFFFF;
+  --color-secondary-accent: #FB7185;
+  --color-secondary-text: #FFFFFF;
+  --color-text: #241419;
+
+  /* Typography: Strawberry Pop */
+  --font-heading: 'DynaPuff', cursive;
+  --font-body: 'Quicksand', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+"DESIGN:{Sakura Bounce}"
+:root {
+  --store-bg: #F8FCF9;
+  --store-card: #FFFFFF;
+  --store-primary: #EF4444;
+  --store-secondary: #34D399;
+  --store-text: #18241E;
+  --font-heading: 'Grandstander', cursive;
+  --font-body: 'M PLUS Rounded 1c', sans-serif;
+}
+
+"DESIGN:{Sky Marigold}"
+:root {
+  --store-bg: #F5FBFF;
+  --store-card: #FFFFFF;
+  --store-primary: #0EA5E9;
+  --store-secondary: #F59E0B;
+  --store-text: #13202E;
+  --font-heading: 'Mali', cursive;
+  --font-body: 'Zen Maru Gothic', sans-serif;
+}
+
+"DESIGN:{Lavender Rose}"
+:root {
+  --store-bg: #FAF7FF;
+  --store-card: #FFFFFF;
+  --store-primary: #8B5CF6;
+  --store-secondary: #F472B6;
+  --store-text: #20182B;
+  --font-heading: 'DynaPuff', cursive;
+  --font-body: 'Quicksand', sans-serif;
+}
