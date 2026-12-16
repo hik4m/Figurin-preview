@@ -20,6 +20,7 @@ The palette explorer is synchronized with the eight themes in `Color.txt`:
 - Sakura Bounce
 - Sky Marigold
 - Lavender Rose
+- Cuy Presets
 
 Each palette supports Light and Dark modes. Values explicitly defined in `Color.txt` remain the source of truth for that palette's native mode. Complementary mode values and additional semantic tokens are derived in `app.js`.
 
