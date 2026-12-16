@@ -1058,7 +1058,7 @@ function pvCard(p, i) {
   return `<article class="prod pcx" style="--fig-body:${p.body};--fig-hair:${p.hair}" tabindex="0">
     <div class="pimg"><span class="ptag" data-depth="-10">${p.tag}</span><span class="figw" data-depth="18">${figSVG(p.style)}</span></div>
     <div class="pbody"><span class="pcat">${p.cat} · skala ${p.scale}</span><h3>${p.name}</h3>
-      <div class="prow"><span class="price">${rp(p.price)}</span><div class="pact"><button class="heart" aria-label="Wishlist ${p.name}">${heartSvg}</button><button class="btn btn-primary btn-sm padd tipb" data-tip="Tambah ke keranjang">${cartSvg}<span class="lab">Tambah</span></button></div></div></div></article>`;
+      <div class="prow"><span class="price">${rp(p.price)}</span><div class="pact"><button class="heart" aria-label="Wishlist ${p.name}">${heartSvg}</button><button class="btn btn-primary btn-sm padd tipb" data-price="${p.price}" data-tip="Tambah ke keranjang">${cartSvg}<span class="lab">Tambah</span></button></div></div></div></article>`;
 }
 function renderPreview() {
   $('#pvShop').innerHTML = PV_PRODUCTS.map(pvCard).join('');
@@ -1130,6 +1130,7 @@ document.addEventListener('click', e => {
     return;
   }
   const hh = e.target.closest('#pvShop .heart'); if (hh) { MIC['heart-pop']({ heart: hh, btn: hh }); return; }
+  const detailAdd = e.target.closest('[data-pvdetailadd]'); if (detailAdd) { pvCartCount++; pvCartTotal += 459000; $('#pvCartN').textContent = pvCartCount; updatePvCart(); toast('Kaze Guardian masuk keranjang'); goView('cart'); return; }
   const bid = e.target.closest('[data-bid]'); if (bid) { toast('Bid demo diajukan untuk ' + bid.dataset.bid); bid.textContent = 'Bid terkirim ✓'; bid.disabled = true; return; }
   const order = e.target.closest('#pvPlaceOrder'); if (order) { $('#pvOrderStatus').textContent = 'Pesanan demo berhasil dibuat. Tidak ada transaksi nyata.'; return; }
   const rb = e.target.closest('[data-pvplay]'); if (rb) { const k = rb.dataset.pvplay; if (k === 'entrance') runPreviewEntrance(); if (k === 'text') runPreviewText(); if (k === 'trans') goView(pvView === 'home' ? 'coll' : 'home'); }
