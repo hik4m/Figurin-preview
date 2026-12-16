@@ -1257,8 +1257,8 @@ function renderSwitch() {
 let wizardStep = 1;
 function showWizardStep(n) {
   wizardStep = Math.max(1, Math.min(4, n));
-  $('[data-wpanel]').forEach(p => { const on = +p.dataset.wpanel === wizardStep; p.hidden = !on; p.classList.toggle('is-active', on); });
-  $('[data-wstep]').forEach(b => { const on = +b.dataset.wstep === wizardStep; b.classList.toggle('is-active', on); if (on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-wpanel]').forEach(p => { const on = +p.dataset.wpanel === wizardStep; p.hidden = !on; p.classList.toggle('is-active', on); });
+  document.querySelectorAll('[data-wstep]').forEach(b => { const on = +b.dataset.wstep === wizardStep; b.classList.toggle('is-active', on); if (on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
   $('#wizardCounter').textContent = 'STEP 0' + wizardStep + ' / 04';
   if (wizardStep === 4) renderReview();
   syncUI();
