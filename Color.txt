@@ -92,3 +92,91 @@
   --font-heading: 'DynaPuff', cursive;
   --font-body: 'Quicksand', sans-serif;
 }
+
+
+"DESIGN:{Cuy Presets}"
+:root {
+  /* Canvas & Paper Background */
+  --bg-paper: #fdfdfd;
+  --bg-surface: #ffffff;
+  --bg-paper-line: #e2e8f0;
+  --bg-paper-margin: #f3c6cf;
+
+  /* Ink, Text & Borders */
+  --ink-primary: #1d2a44;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --border-ink: #1e293b;
+  --border-dashed: #64748b;
+
+  /* Brand & Accent */
+  --accent-teal: #1f6f78;
+  --accent-teal-hover: #17575e;
+  --accent-highlight: #c4e3e8;
+  --accent-tape: rgba(154, 198, 206, 0.72);
+
+  /* Sticky Notes Surfaces */
+  --note-yellow: #fff2a8;
+  --note-blue: #dcebf7;
+  --note-purple: #eae0f8;
+  --note-green: #d8f0dc;
+
+  /* Hard Offset Shadows */
+  --shadow-ink-sm: 2px 2px 0px var(--ink-primary);
+  --shadow-ink-md: 3px 4px 0px var(--ink-primary);
+  --shadow-note: 0 3px 8px rgba(29, 42, 68, 0.08);
+
+  /* Border Radius */
+  --radius-btn: 9999px;
+  --radius-card: 2px;
+  --radius-icon-box: 12px;
+
+  /* Typography */
+  --font-display: 'Kalam', 'Caveat', cursive;
+  --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2rem;
+  --text-hero: clamp(2.5rem, 8vw, 3.5rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+
+  /* Animation Tokens */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-normal: 260ms;
+  --dur-page: 420ms;
+  --dur-float: 4.5s;
+}
+
+/* Complementary dark mode, mapped by the palette explorer */
+:root[data-palette="cuy"][data-mode="dark"] {
+  --bg-paper: #111b25;
+  --bg-surface: #213541;
+  --bg-paper-line: #344b55;
+  --bg-paper-margin: #a86f80;
+  --ink-primary: #edf5f6;
+  --ink-secondary: #c2d2d6;
+  --ink-muted: #b2c5ca;
+  --border-ink: #49616a;
+  --accent-teal: #70c5c9;
+  --accent-teal-hover: #9ac6ce;
+  --accent-highlight: #29495d;
+  --accent-tape: rgba(112, 197, 201, 0.38);
+  --note-yellow: #62572f;
+  --note-blue: #29495d;
+  --note-purple: #463858;
+  --note-green: #294b3a;
+  --shadow-ink-sm: 2px 2px 0px #071116;
+  --shadow-ink-md: 3px 4px 0px #071116;
+  --shadow-note: 0 3px 8px rgba(0, 0, 0, 0.24);
+}
