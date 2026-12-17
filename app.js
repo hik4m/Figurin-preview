@@ -419,7 +419,7 @@ const PAL = {
   lavender: { name: 'Lavender Rose', native: 'light', char: 'Soft violet paired with sakura pink. A gentle, dreamy collector palette.', ref: 'DynaPuff · Quicksand',
     light: { bg: '#FAF7FF', panel: '#F0EAFE', card: '#FFFFFF', primary: '#8B5CF6', secondary: '#F472B6', accent: '#A78BFA', text: '#20182B', muted: '#62536F' },
     dark: { bg: '#171124', panel: '#241A38', card: '#302348', primary: '#A78BFA', secondary: '#F9A8D4', accent: '#C4B5FD', text: '#F5EEFF', muted: '#C2B4D6' } }
-  ,  ,rose: { name: 'Rose Matcha', native: 'light', char: 'Warm cream surfaces with rose-pink primary and fresh matcha-green accents. Playful rounded typography for an anime figure storefront.', ref: 'DynaPuff · Quicksand',
+  ,rose: { name: 'Rose Matcha', native: 'light', char: 'Warm cream surfaces with rose-pink primary and fresh matcha-green accents. Playful rounded typography for an anime figure storefront.', ref: 'DynaPuff · Quicksand',
      light: { bg: '#FFF9F5', panel: '#FCEDE7', card: '#FFFFFF', primary: '#F43F5E', onPrimary: '#FFFFFF', secondary: '#10B981', onSecondary: '#FFFFFF', accent: '#FB7185', text: '#1F1926', muted: '#6B5961' },
      dark: { bg: '#1D1419', panel: '#2A1B22', card: '#35232B', primary: '#FB7185', secondary: '#34D399', accent: '#FDA4AF', text: '#FFF1F2', muted: '#D5B8C0' } }
   ,cuy: { name: 'Cuy Presets', native: 'light', char: 'Paper-cutout neo-brutalism: crisp notebook paper, teal ink and pastel sticky notes.', ref: 'Kalam · Plus Jakarta Sans · Caveat · JetBrains Mono',
