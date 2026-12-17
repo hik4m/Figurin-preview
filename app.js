@@ -159,50 +159,87 @@ const S = {};
 const pointerN = { x: 0, y: 0 };
 function updateScene(p) {
   const pal = p || sceneCols();
-  if (!S.body) return;
-  S.body.color.set(pal.accent); S.hair.color.set(pal.accent2); S.ribbon.color.set(pal.accent2);
-  S.iris.color.set(pal.accent); S.plat.color.set(pal.surface);
-  S.glowA.color.set(pal.accent); S.glowB.color.set(pal.accent2); S.gem.color.set(pal.accent2); S.gem.emissive.set(pal.accent2);
-  S.rim.color.set(pal.accent2); S.key.color.set('#ffffff'); S.dirty = true;
+  if (!S.ready) return;
+  if (S.plat) S.plat.color.set(pal.surface);
+  if (S.glowA) S.glowA.color.set(pal.accent);
+  if (S.glowB) S.glowB.color.set(pal.accent2);
+  if (S.rim) S.rim.color.set(pal.accent2);
+  if (S.key) S.key.color.set('#ffffff');
+  S.dirty = true;
 }
-async function loadThree() {
-  const urls = ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', 'https://unpkg.com/three@0.160.0/build/three.module.js', 'https://esm.sh/three@0.160.0'];
-  for (const u of urls) { try { return await import(u); } catch (e) { /* try next */ } }
-  throw new Error('three unavailable');
+async function loadThreeStack() {
+  const sources = [
+    {
+      three: 'three',
+      gltf: 'three/addons/loaders/GLTFLoader.js',
+      draco: 'three/addons/loaders/DRACOLoader.js',
+      env: 'three/addons/environments/RoomEnvironment.js',
+      dracoPath: 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'
+    },
+    {
+      three: 'https://esm.sh/three@0.160.0',
+      gltf: 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js',
+      draco: 'https://esm.sh/three@0.160.0/examples/jsm/loaders/DRACOLoader.js',
+      env: 'https://esm.sh/three@0.160.0/examples/jsm/environments/RoomEnvironment.js',
+      dracoPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.6/'
+    }
+  ];
+  let lastErr;
+  for (const src of sources) {
+    try {
+      const [THREE, gltfMod, dracoMod, envMod] = await Promise.all([
+        import(src.three),
+        import(src.gltf),
+        import(src.draco),
+        import(src.env).catch(() => null)
+      ]);
+      return {
+        THREE,
+        GLTFLoader: gltfMod.GLTFLoader,
+        DRACOLoader: dracoMod.DRACOLoader,
+        RoomEnvironment: envMod ? envMod.RoomEnvironment : null,
+        dracoPath: src.dracoPath
+      };
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('three unavailable');
 }
 async function init3D() {
   const host = $('#hero-3d');
+  const hint = $('.stage-hint');
   try {
-    const THREE = await loadThree();
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x000000, 0);
+    const { THREE, GLTFLoader, DRACOLoader, RoomEnvironment, dracoPath } = await loadThreeStack();
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     const cv = renderer.domElement; host.appendChild(cv);
     cv.tabIndex = 0; cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', 'Figur anime 3D. Seret atau tekan panah kiri dan kanan untuk memutar, tekan Enter untuk berkedip.');
+    cv.setAttribute('aria-label', 'Figur anime 3D Rin Tohsaka. Seret atau tekan panah untuk memutar, klik atau tekan Enter untuk putar showcase, tekan R untuk reset.');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(26, 1, .1, 100);
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d2fe, 1.25); scene.add(hemi);
-    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3.5, 7, 6); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xf472b6, 2.2); rim.position.set(-6, 4, -5); scene.add(rim);
-    const spot = new THREE.SpotLight(0xffffff, 55, 25, .5, .8, 2); spot.position.set(0, 9, 5); scene.add(spot, spot.target);
+    if (RoomEnvironment) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+    }
+
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d2fe, 1.05); scene.add(hemi);
+    const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(3.5, 7, 6); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xf8fafc, 0.7); fill.position.set(-4.5, 3, 4); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xf472b6, 1.6); rim.position.set(-6, 4.5, -5); scene.add(rim);
+    const spot = new THREE.SpotLight(0xffffff, 28, 25, .55, .85, 2); spot.position.set(0, 9, 5); scene.add(spot, spot.target);
 
     const pal = sceneCols();
     const mat = (c, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: .5 }, o));
-    const body = mat(pal.accent, { roughness: .38, clearcoat: .8, clearcoatRoughness: .25 });
-    const hair = mat(pal.accent2, { roughness: .35, clearcoat: .9, clearcoatRoughness: .2 });
-    const ribbon = mat(pal.accent2, { roughness: .3, clearcoat: 1 });
-    const skin = mat(0xffd9c2, { roughness: .6 });
-    const white = mat(0xffffff, { roughness: .45 });
-    const dark = mat(0x1e293b, { roughness: .55 });
-    const iris = mat(pal.accent, { roughness: .15, clearcoat: 1 });
     const plat = mat(pal.surface, { roughness: .25, clearcoat: 1 });
-    const gem = mat(pal.accent2, { emissive: pal.accent2, emissiveIntensity: .55, roughness: .08, clearcoat: 1 });
     const glowA = new THREE.MeshBasicMaterial({ color: pal.accent });
     const glowB = new THREE.MeshBasicMaterial({ color: pal.accent2 });
-    const ink = new THREE.MeshBasicMaterial({ color: 0x1b1030 });
-    const blush = new THREE.MeshBasicMaterial({ color: 0xff8fa8, transparent: true, opacity: .5 });
-    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
     const add = (parent, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
 
@@ -220,70 +257,14 @@ async function init3D() {
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c2), transparent: true, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = .235; world.add(shadow);
 
-    // ---- original generic anime figure (chibi proportions) ----
+    // ---- interactive 3D collectible figure (rin_tohsaka_figure.glb) ----
     const figure = new THREE.Group(); figure.position.y = .22; world.add(figure);
-    for (const sx of [-1, 1]) {
-      add(figure, new THREE.CapsuleGeometry(.1, .5, 8, 16), skin, sx * .17, .62, 0);
-      const boot = add(figure, new THREE.SphereGeometry(.15, 24, 16), dark, sx * .17, .16, .05); boot.scale.set(1, .75, 1.35);
-    }
-    add(figure, new THREE.CylinderGeometry(.33, .62, .6, 56), dark, 0, 1.12, 0);
-    add(figure, new THREE.TorusGeometry(.62, .03, 10, 80), glowB, 0, .83, 0).rotation.x = Math.PI / 2;
-    const chest = new THREE.Group(); chest.position.y = 1.7; figure.add(chest);
-    add(chest, new THREE.CylinderGeometry(.27, .34, .72, 56), body, 0, 0, 0);
-    add(chest, new THREE.TorusGeometry(.28, .045, 12, 60), white, 0, .35, 0).rotation.x = Math.PI / 2;
-    add(chest, new THREE.SphereGeometry(.08, 16, 12), ribbon, 0, .26, .3);
-    const bw = add(chest, new THREE.ConeGeometry(.12, .2, 4), ribbon, -.15, .24, .3); bw.rotation.z = Math.PI / 2;
-    const bw2 = add(chest, new THREE.ConeGeometry(.12, .2, 4), ribbon, .15, .24, .3); bw2.rotation.z = -Math.PI / 2;
-    const arms = [];
-    for (const sx of [-1, 1]) {
-      const pivot = new THREE.Group(); pivot.position.set(sx * .37, .27, 0); chest.add(pivot);
-      add(pivot, new THREE.CapsuleGeometry(.085, .5, 8, 16), body, 0, -.3, 0);
-      add(pivot, new THREE.SphereGeometry(.1, 20, 16), skin, 0, -.68, 0);
-      pivot.rotation.z = sx * .22; arms.push(pivot);
-    }
-    add(figure, new THREE.CylinderGeometry(.09, .1, .22, 20), skin, 0, 2.17, 0);
-
-    const head = new THREE.Group(); head.position.y = 2.75; figure.add(head);
-    add(head, new THREE.SphereGeometry(.62, 64, 48), skin, 0, 0, 0).scale.set(1, .96, .96);
-    // hair: crown, back, bangs, twin tails, ahoge
-    add(head, new THREE.SphereGeometry(.675, 56, 32, 0, Math.PI * 2, 0, Math.PI * .34), hair, 0, .01, 0);
-    add(head, new THREE.SphereGeometry(.675, 56, 40, Math.PI, Math.PI, 0, Math.PI * .72), hair, 0, .01, 0);
-    for (let i = 0; i < 7; i++) {
-      const x = (i - 3) * .17, y = .37 - Math.abs(i - 3) * .03;
-      const z = Math.sqrt(Math.max(.06, .69 * .69 - y * y - x * x));
-      const c = add(head, new THREE.ConeGeometry(.12, .4, 16), hair, x, y, z - .04);
-      c.rotation.set(Math.PI + .25, 0, -x * .6);
-    }
-    add(head, new THREE.CapsuleGeometry(.03, .22, 6, 10), hair, .04, .78, 0).rotation.z = -.5;
-    const tails = [];
-    for (const sx of [-1, 1]) {
-      const pv = new THREE.Group(); pv.position.set(sx * .6, .22, -.08); head.add(pv);
-      add(pv, new THREE.SphereGeometry(.11, 20, 16), ribbon, 0, 0, 0);
-      add(pv, new THREE.CapsuleGeometry(.14, .85, 10, 20), hair, sx * .05, -.58, 0);
-      pv.userData.sx = sx; tails.push(pv);
-    }
-    // eyes
-    const eyes = [];
-    for (const sx of [-1, 1]) {
-      const holder = new THREE.Group(); holder.position.set(sx * .24, -.06, .5); head.add(holder);
-      const ball = new THREE.Group(); holder.add(ball);
-      const w = add(ball, new THREE.SphereGeometry(.17, 32, 24), white); w.scale.set(1, 1.2, .45);
-      const ir = add(ball, new THREE.SphereGeometry(.125, 32, 24), iris, 0, -.005, .05); ir.scale.set(1, 1.25, .42);
-      add(ball, new THREE.SphereGeometry(.065, 24, 16), ink, 0, -.01, .085).scale.set(1, 1.25, .5);
-      add(ball, new THREE.SphereGeometry(.034, 16, 12), white, -.04 * sx, .07, .1).scale.set(1, 1, .6);
-      add(ball, new THREE.SphereGeometry(.018, 12, 10), white, .05 * sx, -.07, .1).scale.set(1, 1, .6);
-      const lash = add(holder, new THREE.TorusGeometry(.18, .018, 8, 32, Math.PI), ink, 0, .2, .08);
-      lash.scale.set(1, 1.1, 1);
-      const hit = add(holder, new THREE.SphereGeometry(.3, 12, 10), hitMat, 0, 0, .05);
-      eyes.push({ holder, ball, lash, hit, sx });
-    }
-    for (const sx of [-1, 1]) { const b = add(head, new THREE.SphereGeometry(.09, 20, 14), blush, sx * .39, -.2, .44); b.scale.set(1.2, .7, .25); b.lookAt(sx * 1.2, -.2, 1.2); }
-    const mouth = add(head, new THREE.TorusGeometry(.05, .01, 8, 20, Math.PI), ink, 0, -.3, .545); mouth.rotation.z = Math.PI;
+    const figurePivot = new THREE.Group(); figure.add(figurePivot);
+    const modelMeshes = [];
 
     // orbit accents
-    const gemMesh = add(figure, new THREE.OctahedronGeometry(.13, 0), gem, 0, 3.75, 0);
-    const orbits = [[2.8, 1.2, 0, glowB, 0], [3.3, .45, .6, glowA, 2]].map(([r, tilt, z, m, a0]) => {
-      const grp = new THREE.Group(); grp.position.set(0, 2.0, 0); grp.rotation.set(tilt, 0, z); world.add(grp);
+    const orbits = [[2.85, 1.05, .32, glowB, 0], [3.35, .42, -.55, glowA, 2]].map(([r, tilt, z, m, a0]) => {
+      const grp = new THREE.Group(); grp.position.set(0, 1.8, 0); grp.rotation.set(tilt, 0, z); world.add(grp);
       add(grp, new THREE.TorusGeometry(r, .01, 8, 220), m);
       const dot = add(grp, new THREE.SphereGeometry(.085, 16, 12), glowA);
       return { dot, r, a0 };
@@ -291,7 +272,7 @@ async function init3D() {
     const sparks = [];
     for (let i = 0; i < 14; i++) { const s = add(world, new THREE.OctahedronGeometry(.045 + Math.random() * .04, 0), i % 2 ? glowA : glowB); s.userData = { a: Math.random() * 6.28, r: 2.2 + Math.random() * 1.6, y: .6 + Math.random() * 3.2, sp: .2 + Math.random() * .4 }; sparks.push(s); }
 
-    Object.assign(S, { body, hair, ribbon, iris, plat, glowA, glowB, gem, rim, key });
+    Object.assign(S, { ready: true, plat, glowA, glowB, rim, key });
     updateScene(pal);
 
     const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < .85 ? 32 : 26; camera.updateProjectionMatrix(); S.dirty = true; };
@@ -302,68 +283,139 @@ async function init3D() {
 
     // interaction state
     const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
-    const hitEye = e => { const r = cv.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); ray.setFromCamera(v2, camera); return ray.intersectObjects(eyes.map(x => x.hit), false).length > 0; };
-    let yaw = 0, vel = 0, dragging = false, moved = 0, lx = 0, T = 0, lastInteract = -10;
-    let blinkQ = 0, blinkP = -1, nextBlink = 2.2, openAmt = 1, gx = 0, gy = 0, visible = true;
-    const startBlink = n => { blinkQ += n; S.dirty = true; };
-    cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; vel = 0; lastInteract = T; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+    const hitFigure = e => {
+      if (!modelMeshes.length) return false;
+      const r = cv.getBoundingClientRect();
+      v2.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1));
+      ray.setFromCamera(v2, camera);
+      return ray.intersectObjects(modelMeshes, false).length > 0;
+    };
+    let yaw = 0, pitch = 0, vel = 0, pVel = 0, dragging = false, moved = 0, lx = 0, ly = 0, T = 0, lastInteract = -10;
+    let hopP = -1, gx = 0, gy = 0, visible = true;
+    const triggerShowcaseSpin = () => {
+      vel = reduce ? 0 : .22;
+      if (reduce) { yaw += Math.PI / 2; }
+      else { hopP = 0; }
+      lastInteract = T; S.dirty = true;
+    };
+    const resetPose = () => {
+      yaw = Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI;
+      pitch = 0; vel = 0; pVel = 0; lastInteract = T - 10; S.dirty = true;
+    };
+    cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; vel = 0; pVel = 0; lastInteract = T; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
     cv.addEventListener('pointermove', e => {
-      if (dragging) { const dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); yaw += dx * .011; vel = dx * .011; lastInteract = T; S.dirty = true; }
-      else if (e.pointerType !== 'touch') cv.style.cursor = hitEye(e) ? 'pointer' : 'grab';
+      if (dragging) {
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        moved += Math.abs(dx) + Math.abs(dy);
+        yaw += dx * .011; vel = dx * .011;
+        pitch = Math.max(-.32, Math.min(.32, pitch + dy * .0055));
+        pVel = dy * .003;
+        lastInteract = T; S.dirty = true;
+      } else if (e.pointerType !== 'touch') {
+        cv.style.cursor = hitFigure(e) ? 'pointer' : 'grab';
+      }
     });
-    const end = e => { if (!dragging) return; dragging = false; cv.style.cursor = 'grab'; if (moved < 6 && hitEye(e)) { startBlink(2); vel = 0; } };
+    const end = e => {
+      if (!dragging) return;
+      dragging = false; cv.style.cursor = 'grab';
+      if (moved < 6 && hitFigure(e)) triggerShowcaseSpin();
+    };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', () => { dragging = false; });
+    cv.addEventListener('dblclick', () => { resetPose(); });
     cv.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { yaw -= .35; lastInteract = T; S.dirty = true; e.preventDefault(); }
       if (e.key === 'ArrowRight') { yaw += .35; lastInteract = T; S.dirty = true; e.preventDefault(); }
-      if (e.key === 'Enter' || e.key === ' ') { startBlink(2); e.preventDefault(); }
+      if (e.key === 'ArrowUp') { pitch = Math.max(-.32, pitch - .12); lastInteract = T; S.dirty = true; e.preventDefault(); }
+      if (e.key === 'ArrowDown') { pitch = Math.min(.32, pitch + .12); lastInteract = T; S.dirty = true; e.preventDefault(); }
+      if (e.key === 'Enter' || e.key === ' ') { triggerShowcaseSpin(); e.preventDefault(); }
+      if (e.key === 'r' || e.key === 'R') { resetPose(); e.preventDefault(); }
     });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
 
     const clock = new THREE.Clock();
     const frame = () => {
       const dt = Math.min(clock.getDelta(), .05); T += dt / M;
-      const idle = T - lastInteract > 3;
+      const idle = T - lastInteract > 3.5;
       if (!dragging) {
-        yaw += vel; vel *= Math.pow(.92, dt * 60); if (Math.abs(vel) < .0004) vel = 0;
-        if (!reduce && vel === 0 && idle) { const tg = Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI; yaw += (tg - yaw) * Math.min(1, dt * 1.4); }
+        yaw += vel; vel *= Math.pow(.93, dt * 60); if (Math.abs(vel) < .0004) vel = 0;
+        pitch = Math.max(-.32, Math.min(.32, pitch + pVel)); pVel *= Math.pow(.88, dt * 60); if (Math.abs(pVel) < .0004) pVel = 0;
+        if (!reduce && vel === 0 && idle) {
+          const tg = Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI;
+          yaw += (tg - yaw) * Math.min(1, dt * 1.4);
+          pitch += (0 - pitch) * Math.min(1, dt * 2.2);
+        }
       }
-      figure.rotation.y = yaw + (!reduce && idle ? Math.sin(T * .5) * .1 : 0);
-      const facing = Math.max(0, Math.cos(yaw));
       const k = Math.min(1, dt * 7);
       gx += ((reduce ? 0 : pointerN.x) - gx) * k; gy += ((reduce ? 0 : pointerN.y) - gy) * k;
-      head.rotation.y = gx * .3 * facing; head.rotation.x = -gy * .16 * facing;
-      eyes.forEach(e => { e.ball.rotation.y = gx * .5 * facing; e.ball.rotation.x = -gy * .35 * facing; });
-      // blink
-      if (!reduce && blinkP < 0 && T > nextBlink) { startBlink(Math.random() < .2 ? 2 : 1); nextBlink = T + 2.4 + Math.random() * 3; }
-      if (blinkP < 0 && blinkQ > 0) { blinkQ--; blinkP = 0; }
-      if (blinkP >= 0) { blinkP += dt / .18; if (blinkP >= 1) { blinkP = -1; openAmt = 1; } else openAmt = 1 - Math.sin(Math.PI * blinkP) * .97; }
-      eyes.forEach(e => {
-        e.ball.scale.y = Math.max(.03, openAmt); e.ball.visible = openAmt > .12;
-        e.lash.position.y = .2 * Math.max(0, openAmt) - (1 - openAmt) * 0.02;
-        e.lash.rotation.z = openAmt < .35 ? Math.PI : 0;
-      });
-      // breathing, float, sway
+      const facing = Math.max(0, Math.cos(yaw));
+      figure.rotation.y = yaw + (!reduce && idle ? Math.sin(T * .5) * .1 : 0) + gx * .12 * facing;
+      figurePivot.rotation.x = pitch + (-gy * .06 * facing);
+      // subtle hop pulse on click showcase
+      let hopY = 0;
+      if (hopP >= 0) {
+        hopP += dt / .45;
+        if (hopP >= 1) hopP = -1;
+        else hopY = Math.sin(Math.PI * hopP) * .22;
+      }
+      // gentle floating & subtle scale breathing
+      const floatY = reduce ? 0 : Math.sin(T * 1.1) * .08;
       const br = reduce ? 0 : Math.sin(T * 1.7);
-      chest.scale.set(1 + br * .02, 1 + br * .035, 1 + br * .02);
-      head.position.y = 2.75 + br * .022;
-      arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (.22 + br * .03); });
-      figure.position.y = .22 + (reduce ? 0 : Math.sin(T * 1.1) * .08);
-      shadow.scale.setScalar(reduce ? 1 : 1 - Math.sin(T * 1.1) * .04);
-      tails.forEach(t => { t.rotation.z = t.userData.sx * (.12 + (reduce ? 0 : Math.sin(T * 1.4 + t.userData.sx) * .07)) ; t.rotation.x = reduce ? 0 : Math.sin(T * 1.1 + 1) * .05; });
-      gemMesh.rotation.y = T * 1.2; gemMesh.rotation.x = T * .4;
+      figure.position.y = .22 + floatY + hopY;
+      figurePivot.scale.set(1 + br * .006, 1 + br * .01, 1 + br * .006);
+      shadow.scale.setScalar(reduce ? 1 : 1 - (floatY + hopY) * .45);
       platform.rotation.y = reduce ? 0 : T * .08;
       orbits.forEach((o, i) => { const a = o.a0 + (reduce ? 0 : T) * (i ? -.55 : .7); o.dot.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
       sparks.forEach(s => { const d = s.userData; const a = d.a + (reduce ? 0 : T) * d.sp; s.position.set(Math.cos(a) * d.r, d.y + (reduce ? 0 : Math.sin(T + d.a) * .15), Math.sin(a) * d.r * .6); s.rotation.y = T; });
       // parallax: pointer + scroll
       const px = reduce ? 0 : pointerN.x, py = reduce ? 0 : pointerN.y;
-      camera.position.set(px * .6, 2.7 + py * .3, 12.6); camera.lookAt(px * .1, 1.95, 0);
+      camera.position.set(px * .6, 2.65 + py * .3, 12.2); camera.lookAt(px * .1, 1.9, 0);
       world.position.y = reduce ? 0 : Math.min(scrollY, 700) * .0016;
       renderer.render(scene, camera);
     };
-    const loop = () => { if (visible && (!reduce || dragging || vel || blinkP >= 0 || blinkQ || S.dirty)) { frame(); S.dirty = false; } requestAnimationFrame(loop); };
+    const loop = () => { if (visible && (!reduce || dragging || vel || pVel || hopP >= 0 || S.dirty)) { frame(); S.dirty = false; } requestAnimationFrame(loop); };
     S.dirty = true; loop();
-    $('.stage-hint').hidden = false;
+
+    if (hint) { hint.textContent = 'Memuat figur 3D…'; hint.hidden = false; }
+
+    // Load Rin Tohsaka GLB with Draco decompression
+    const gltfLoader = new GLTFLoader();
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(dracoPath);
+    dracoLoader.preload();
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    const gltf = await gltfLoader.loadAsync('./rin_tohsaka_figure.glb');
+    const model = gltf.scene;
+    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    model.traverse(obj => {
+      if (obj.isMesh) {
+        modelMeshes.push(obj);
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach(m => {
+          if (!m) return;
+          if (m.map) m.map.anisotropy = maxAniso;
+          if (m.roughnessMap) m.roughnessMap.anisotropy = maxAniso;
+          if (m.metalnessMap) m.metalnessMap.anisotropy = maxAniso;
+          if (m.envMapIntensity !== undefined) m.envMapIntensity = 0.75;
+        });
+      }
+    });
+
+    // Normalize scale and ground model onto the floating pedestal
+    const rawBox = new THREE.Box3().setFromObject(model);
+    const rawSize = rawBox.getSize(new THREE.Vector3());
+    const targetHeight = 4.05;
+    const scale = rawSize.y > 0 ? targetHeight / rawSize.y : 1;
+    model.scale.setScalar(scale);
+    model.updateMatrixWorld(true);
+    const scaledBox = new THREE.Box3().setFromObject(model);
+    const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+    model.position.set(-scaledCenter.x, -scaledBox.min.y, -scaledCenter.z);
+    figurePivot.add(model);
+    dracoLoader.dispose();
+    S.dirty = true;
+    if (hint) { hint.textContent = 'Seret untuk memutar 360° · Klik figur untuk putar showcase'; hint.hidden = false; }
   } catch (err) {
     console.warn('3D hero unavailable, showing still figure', err);
     host.style.display = 'none';
@@ -519,7 +571,7 @@ function applyTheme() {
   [['--bg', t.bg], ['--panel', t.panel], ['--surface', t.card], ['--card', t.card], ['--accent', t.primary], ['--accent2', t.secondary], ['--accent3', t.accent], ['--store-bg', t.bg], ['--store-card', t.card], ['--store-primary', t.primary], ['--store-secondary', t.secondary], ['--store-text', t.text],
    ['--ink', t.text], ['--muted', t.muted], ['--line', t.border], ['--on-accent', t.onPrimary], ['--on-accent2', t.onSecondary], ['--on-accent3', t.onAccent], ['--bg-paper', t.bg], ['--bg-surface', t.card], ['--ink-primary', t.text], ['--ink-secondary', t.inkSecondary || t.muted], ['--ink-muted', t.muted], ['--border-ink', t.border], ['--border-dashed', t.borderDashed || t.muted], ['--accent-teal', t.primary], ['--accent-teal-hover', t.accentHover || t.primary], ['--accent-highlight', t.secondary], ['--accent-tape', t.tape || t.secondary], ['--radius-btn', '9999px'], ['--paper-line', t.paperLine || t.border], ['--paper-margin', t.paperMargin || t.secondary], ['--note-yellow', t.noteYellow || t.panel], ['--note-blue', t.noteBlue || t.panel], ['--note-purple', t.notePurple || t.panel], ['--note-green', t.noteGreen || t.panel], ['--tape', t.tape || t.secondary], ['--shadow-ink-sm', t.shadowInk || '0 2px 8px rgba(0,0,0,.08)'], ['--shadow-ink-md', t.shadowInkMd || '0 4px 12px rgba(0,0,0,.1)'], ['--shadow-note', t.shadowNote || '0 3px 8px rgba(0,0,0,.08)'], ['--radius-card', t.radiusCard || '18px'], ['--radius-icon-box', t.radiusIcon || '12px'], ['--note-ink', t.noteInk || t.text], ['--accent-hover', t.accentHover || t.primary], ['--font-display', t.fontDisplay || 'var(--font-head)'], ['--font-sans', t.fontSans || 'var(--font-body)'], ['--text-xs', '.75rem'], ['--text-sm', '.875rem'], ['--text-base', '1rem'], ['--text-lg', '1.25rem'], ['--text-xl', '1.75rem'], ['--text-2xl', '2rem'], ['--text-hero', 'clamp(2.5rem, 8vw, 3.5rem)'], ['--weight-regular', '400'], ['--weight-medium', '500'], ['--weight-bold', '700'], ['--leading-tight', '1.1'], ['--leading-normal', '1.5'], ['--ease-snappy', t.easeSnappy || 'cubic-bezier(.2,.8,.2,1)'], ['--ease-bouncy', t.easeBouncy || 'cubic-bezier(.34,1.56,.64,1)'], ['--ease-paper', t.easePaper || 'cubic-bezier(.22,1,.36,1)'], ['--dur-fast', '140ms'], ['--dur-normal', '260ms'], ['--dur-page', '420ms'], ['--dur-float', '4.5s']].forEach(([k, v]) => s.setProperty(k, v));
   root.dataset.mode = CFG.mode; root.dataset.gradient = CFG.gradient; root.dataset.palette = CFG.pal; s.colorScheme = CFG.mode;
-  if (S.body) updateScene(sceneCols());
+  if (S.ready) updateScene(sceneCols());
 }
 function sceneCols() { const t = tok(); return { accent: t.primary, accent2: t.secondary, surface: t.card }; }
 function applyFonts() {
@@ -537,7 +589,7 @@ function applyMotion() {
     const map = { float: `${(6 * M).toFixed(1)}s · ease-in-out`, tilt: `${Math.round(200 * M)}ms · ease-out`, reveal: `${Math.round(600 * M)}ms · ease-page`, micro: `${Math.round(220 * M)}ms · ease-out`, stag: `${Math.round(90 * M)}ms gap`, shim: `${(3.2 * M).toFixed(1)}s · linear`, page: `${Math.round(600 * M)}ms · ease-page`, scroll: `${Math.round(650 * M)}ms · easeOutCubic` };
     if (map[c.dataset.t]) c.textContent = map[c.dataset.t];
   });
-  if (S.body) S.dirty = true;
+  if (S.ready) S.dirty = true;
 }
 function parseVal(v) { if (v === 'true') return true; if (v === 'false') return false; return /^\d+$/.test(v) ? +v : v; }
 function setCfg(path, val) {
@@ -1210,8 +1262,8 @@ function buildMD() {
     `**Text animation: ${sel.tx.name}.** ${sel.tx.desc}`, '', `- Trigger: ${TRIGS[CFG.trig]} (natural: ${sel.tx.trig}). ${ms(sel.tx)} ms. Implementation: ${sel.tx.impl}. Keep the real text in the DOM (aria-label on the wrapper) so screen readers read it once.`, '',
     `**Loading: ${sel.lo.name}.** ${sel.lo.desc}`, '', `- ${sel.lo.impl}. Loop ${ms(sel.lo)} ms.`, '');
   L('## 10. Page Transition Specifications', '', `**Selected: ${sel.tr.name}.** ${sel.tr.desc}`, '', `- Trigger: ${sel.tr.trig}. Duration: ${ms(sel.tr)} ms (base ${sel.tr.ms} ms).`, `- Easing: ${FOLLOW(sel.tr) ? EASES[CFG.ease][0] : sel.tr.ease}.`, `- Implementation: ${sel.tr.impl}.`, `- Intensity x${I} scales distance, blur radius and scale delta.`, '- Both outgoing and incoming screens are mounted during the transition; the incoming screen is non-interactive until it ends; focus moves to the new page heading.', `- Reduced motion: replace with a ${160} ms opacity cross-fade, or an instant swap.`, '- Alternatives evaluated: ' + ANIM.filter(x => x.cat === 'transition' && x.id !== sel.tr.id).map(x => x.name).join(', ') + '.', '');
-  L('## 11. 3D Character Experience', '', 'The hero is a real-time Three.js (r160) collectible figure on a floating, rotating display platform. The character is the only focal element: no control panels or bordered buttons around it.', '',
-    '- **Scene:** soft hemisphere + key + rim lights, a spot from above, and a blurred contact shadow under the platform for ambient depth.', `- **Colors:** figure body = primary \`${t.primary}\`; hair, ribbons and gem = secondary \`${t.secondary}\`; platform = card \`${t.card}\`. The scene updates with palette and mode.`, '- **Idle:** breathing (chest scale +2% / +3.5%), floating (±0.08 units), gentle body sway, twin-tail secondary motion, platform rotation, orbiting accents.', '- **Rotation:** drag or swipe to spin 360° with inertia; arrow keys rotate; it eases back to front after 3 s of inactivity.', '- **Blink:** automatic every 2.4 to 5.4 s (180 ms, sometimes twice); click or press Enter on the eyes to blink on demand.', '- **Gaze:** eyes and head follow the cursor (head up to 0.3 rad), fading when the figure faces away.', `- **Selected behaviour highlight: ${sel.ch.name}.** ${sel.ch.desc} (${sel.ch.impl}).`, '- **Fallback:** if WebGL is unavailable, show the static SVG figure.', '- **Performance:** pixel ratio capped at 2, render loop paused when off-screen.', `- Reduced motion: ${CFG.reduce ? 'ON, so the figure stays static and only responds to drag.' : 'when the visitor prefers reduced motion, stop floating, sway, gaze and platform spin; keep manual drag.'}`, '');
+  L('## 11. 3D Character Experience', '', 'The hero is a real-time Three.js (r160) collectible figure (`rin_tohsaka_figure.glb`, Draco-compressed GLB) on a floating, rotating display platform. The character is the only focal element: no control panels or bordered buttons around it.', '',
+    '- **Scene:** soft studio PMREM environment + hemisphere, key, fill, rim, and top spotlight, plus a blurred contact shadow under the platform for ambient depth.', `- **Colors:** pedestal surface = card \`${t.card}\`; glowing rings, sparks and rim light = primary \`${t.primary}\` and secondary \`${t.secondary}\`. The stage updates live with palette and mode while keeping the GLB textures faithful.`, '- **Idle:** subtle floating (±0.08 units), gentle breathing scale and sway, platform rotation, orbiting accents.', '- **Rotation & Tilt:** drag or swipe horizontally to spin 360° with inertia and vertically for subtle tilt; arrow keys rotate/tilt; double-click or press R to reset; it eases back to front after 3.5 s of inactivity.', '- **Showcase Spin:** click the figure or press Enter/Space for a quick showcase spin and gentle hop.', '- **Parallax:** subtle camera and figure gaze response following cursor movement.', `- **Selected behaviour highlight: ${sel.ch.name}.** ${sel.ch.desc} (${sel.ch.impl}).`, '- **Fallback:** if WebGL or GLB loading is unavailable, show the static SVG figure.', '- **Performance:** pixel ratio capped at 2, render loop paused when off-screen.', `- Reduced motion: ${CFG.reduce ? 'ON, so the figure stays static and only responds to drag.' : 'when the visitor prefers reduced motion, stop floating, sway, parallax and platform spin; keep manual drag.'}`, '');
   L('## 12. Component Design Guidelines', '', `- **Buttons:** fully rounded (999px). Primary: \`--color-primary\` fill, \`--color-on-primary\` label, soft primary-tinted shadow. Ghost: transparent with 1.5px inset border. Min height 44px. Label font: body ${CFG.weight.body + 200 > 700 ? 700 : CFG.weight.body + 200}.`, `- **Navigation:** sticky, 72px tall, background \`--color-background\` at 92%, 1px \`--color-border\` bottom line, logo left, links center, search + cart right.`, '- **Hero:** two columns (copy / 3D figure), soft radial primary glow at the figure, secondary glow bottom-left.', '- **Product card:** radius 22px, 1px border, image area 250px with a secondary-tinted radial glow, badge top-left (accent font), name in heading font, price in heading font, add-to-cart button bottom-right.', `- **Badges:** accent font ${CFG.weight.accent}, uppercase, radius 999px, 12px. Variants: Terbaru, Terbatas, Pre-order, Best seller.`, '- **Chips:** pill filters; the selected chip uses primary fill.', '- **Inputs:** surface fill, pill radius, 42px high; focus ring uses the accent color.', '- **Toasts:** card color, bottom center, 2.2s.', `- **Interactive states:** hover = ${sel.ho.name}; press = scale .97; focus-visible = 3px accent outline with 3px offset; disabled = 45% opacity, no pointer events.`, '- **Iconography:** 1.8px rounded-stroke line icons, 20 to 28px, `currentColor`.', '');
   L('## 13. Responsive Design', '', '| Breakpoint | Layout |', '|---|---|', '| ≥ 1041px | Max width 1200px. Hero 2 columns. Product grid 3 columns. |', '| ≤ 1040px | Nav links hidden. Hero stacks. Product grid 2 columns. Explorer grids 1 column. |', '| ≤ 760px | Section padding 72px. Search hidden. Hero figure max height 520px. Footer 2 columns. |', '| ≤ 520px | Product grid and trust badges 1 column. Gutter 18px. |', '', '- Nothing may overflow horizontally at 390px.', '- Touch: hover effects are disabled for touch pointers; the 3D figure supports one-finger horizontal drag while vertical scroll stays native (`touch-action: pan-y`).', '- Tap targets at least 44 x 44px.', '- Fluid type with `clamp()`; do not set fixed pixel headings on mobile.', '');
   const rt = ratio(t.text, t.bg), rp2 = ratio(t.onPrimary, t.primary), rm = ratio(t.muted, t.bg);

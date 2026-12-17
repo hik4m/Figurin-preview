@@ -97,7 +97,7 @@
      <div class="stage" aria-label="Figur anime kolektor 3D interaktif">
       <div id="hero-3d"></div>
       <div class="fallback" aria-hidden="true" id="fallback"></div>
-      <p class="stage-hint" hidden>Seret untuk memutar 360° · Klik mata untuk berkedip</p>
+      <p class="stage-hint" hidden>Seret untuk memutar 360° · Klik figur untuk putar showcase</p>
      </div>
     </div></div>
     <div class="wizard wizard-full" id="setupWizard" hidden>
@@ -717,5 +717,13 @@
    </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="app.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
  </body>
