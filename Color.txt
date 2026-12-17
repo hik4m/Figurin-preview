@@ -180,3 +180,15 @@
   --shadow-ink-md: 3px 4px 0px #071116;
   --shadow-note: 0 3px 8px rgba(0, 0, 0, 0.24);
 }
+
+
+"DESIGN:{Rose Matcha}"
+:root {
+  --store-bg: #FFF9F5;
+  --store-card: #FFFFFF;
+  --store-primary: #F43F5E;
+  --store-secondary: #10B981;
+  --store-text: #1F1926;
+  --font-heading: 'DynaPuff', cursive;
+  --font-body: 'Quicksand', sans-serif;
+}
