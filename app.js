@@ -493,8 +493,8 @@ const WNAME = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 50
 
 /* ---------- the one configuration object ---------- */
 const CFG = {
-  pal: 'starfall', mode: 'light', gradient: 'on',
-  font: { heading: 'Quicksand', body: 'M PLUS Rounded 1c', accent: 'DynaPuff', mono: 'JetBrains Mono' },
+  pal: 'rose', mode: 'light', gradient: 'on',
+  font: { heading: 'DynaPuff', body: 'Quicksand', accent: 'DynaPuff', mono: 'JetBrains Mono' },
   weight: { heading: 700, body: 500, accent: 700, mono: 500 },
   sel: { entrance: 'fade-up', hover: '3d-tilt', micro: 'cart-feedback', text: 'word-reveal', transition: 'fade-transition', loading: 'skeleton-shimmer', character: 'idle-breathing' },
   dur: 'normal', int: 'medium', ease: 'ease-out', trig: 'on-load', reduce: reduce
@@ -513,7 +513,7 @@ const getPath = p => p.split('.').reduce((o, k) => o[k], CFG);
 /* ---------- theme + fonts + motion application ---------- */
 function applyTheme() {
   const t = tok(), s = root.style;
-  [['--bg', t.bg], ['--panel', t.panel], ['--surface', t.card], ['--card', t.card], ['--accent', t.primary], ['--accent2', t.secondary], ['--accent3', t.accent],
+  [['--bg', t.bg], ['--panel', t.panel], ['--surface', t.card], ['--card', t.card], ['--accent', t.primary], ['--accent2', t.secondary], ['--accent3', t.accent], ['--store-bg', t.bg], ['--store-card', t.card], ['--store-primary', t.primary], ['--store-secondary', t.secondary], ['--store-text', t.text],
    ['--ink', t.text], ['--muted', t.muted], ['--line', t.border], ['--on-accent', t.onPrimary], ['--on-accent2', t.onSecondary], ['--on-accent3', t.onAccent], ['--bg-paper', t.bg], ['--bg-surface', t.card], ['--ink-primary', t.text], ['--ink-secondary', t.inkSecondary || t.muted], ['--ink-muted', t.muted], ['--border-ink', t.border], ['--border-dashed', t.borderDashed || t.muted], ['--accent-teal', t.primary], ['--accent-teal-hover', t.accentHover || t.primary], ['--accent-highlight', t.secondary], ['--accent-tape', t.tape || t.secondary], ['--radius-btn', '9999px'], ['--paper-line', t.paperLine || t.border], ['--paper-margin', t.paperMargin || t.secondary], ['--note-yellow', t.noteYellow || t.panel], ['--note-blue', t.noteBlue || t.panel], ['--note-purple', t.notePurple || t.panel], ['--note-green', t.noteGreen || t.panel], ['--tape', t.tape || t.secondary], ['--shadow-ink-sm', t.shadowInk || '0 2px 8px rgba(0,0,0,.08)'], ['--shadow-ink-md', t.shadowInkMd || '0 4px 12px rgba(0,0,0,.1)'], ['--shadow-note', t.shadowNote || '0 3px 8px rgba(0,0,0,.08)'], ['--radius-card', t.radiusCard || '18px'], ['--radius-icon-box', t.radiusIcon || '12px'], ['--note-ink', t.noteInk || t.text], ['--accent-hover', t.accentHover || t.primary], ['--font-display', t.fontDisplay || 'var(--font-head)'], ['--font-sans', t.fontSans || 'var(--font-body)'], ['--text-xs', '.75rem'], ['--text-sm', '.875rem'], ['--text-base', '1rem'], ['--text-lg', '1.25rem'], ['--text-xl', '1.75rem'], ['--text-2xl', '2rem'], ['--text-hero', 'clamp(2.5rem, 8vw, 3.5rem)'], ['--weight-regular', '400'], ['--weight-medium', '500'], ['--weight-bold', '700'], ['--leading-tight', '1.1'], ['--leading-normal', '1.5'], ['--ease-snappy', t.easeSnappy || 'cubic-bezier(.2,.8,.2,1)'], ['--ease-bouncy', t.easeBouncy || 'cubic-bezier(.34,1.56,.64,1)'], ['--ease-paper', t.easePaper || 'cubic-bezier(.22,1,.36,1)'], ['--dur-fast', '140ms'], ['--dur-normal', '260ms'], ['--dur-page', '420ms'], ['--dur-float', '4.5s']].forEach(([k, v]) => s.setProperty(k, v));
   root.dataset.mode = CFG.mode; root.dataset.gradient = CFG.gradient; root.dataset.palette = CFG.pal; s.colorScheme = CFG.mode;
   if (S.body) updateScene(sceneCols());
