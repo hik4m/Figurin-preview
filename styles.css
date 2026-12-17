@@ -1,8 +1,8 @@
 :root{
-  --bg:#111827; --surface:#1B2536; --ink:#F8FAFC; --muted:#B8C2D1;
-  --accent:#8B5CF6; --accent2:#22D3EE; --on-accent:#FFFFFF; --on-accent2:#111827;
+  --bg:#FFF9F5; --surface:#FFFFFF; --ink:#1F1926; --muted:#6B5961;
+  --accent:#F43F5E; --accent2:#10B981; --on-accent:#FFFFFF; --on-accent2:#FFFFFF;
   --line:rgba(248,250,252,.14);
-  --font-head:'Sora',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+  --font-head:'DynaPuff',cursive; --font-body:'Quicksand',sans-serif;
   --m:.8; /* motion timescale, set by the motion selector */
   --t-micro:220ms; --t-page:600ms;
   --ease-out:cubic-bezier(.2,.8,.2,1); --ease-page:cubic-bezier(.16,1,.3,1);
@@ -274,7 +274,7 @@ footer{background:var(--surface);padding:72px 0 36px;margin-top:104px}
 }
 
 /* =============== REDESIGN: light anime-collectible themes =============== */
-:root{--bg:#F5F9FF;--surface:#FFFFFF;--ink:#0F172A;--muted:#475569;--accent:#2563EB;--accent2:#F472B6;--on-accent:#FFFFFF;--on-accent2:#0F172A;--line:rgba(15,23,42,.12);--font-head:'Quicksand',sans-serif;--font-body:'M PLUS Rounded 1c',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace}
+:root{--bg:#FFF9F5;--surface:#FFFFFF;--ink:#1F1926;--muted:#6B5961;--accent:#F43F5E;--accent2:#10B981;--on-accent:#FFFFFF;--on-accent2:#FFFFFF;--line:rgba(31,25,38,.12);--font-head:'DynaPuff',cursive;--font-body:'Quicksand',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace}
 h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
 .eyebrow,.chip-t,.ghost-btn,.tt code{color:var(--accent)}
 .tt code{font-family:var(--font-mono)}
