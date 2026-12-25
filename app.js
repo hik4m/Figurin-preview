@@ -1354,13 +1354,13 @@ function replayWizardMotion() {
   if (DEMO[a.id].run) DEMO[a.id].run(host);
   else mountDemo(a, host);
 }
-$('[data-wpanel="3"] select[data-sel^="sel."]').forEach(s => {
+$$('[data-wpanel="3"] select[data-sel^="sel."]').forEach(s => {
   const cat = s.dataset.sel.split('.')[1];
   s.addEventListener('focus', () => { if (wizardMotionCat !== cat) renderWizardMotion(cat); });
   s.addEventListener('change', () => renderWizardMotion(cat));
 });
 $('#wizardMotionReplay').addEventListener('click', replayWizardMotion);
-$('[data-wpanel="3"] [data-cfg], [data-wpanel="3"] select:not([data-sel^="sel."])').forEach(el => {
+$$('[data-wpanel="3"] [data-cfg], [data-wpanel="3"] select:not([data-sel^="sel."])').forEach(el => {
   el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'click', () => renderWizardMotion());
 });
 
