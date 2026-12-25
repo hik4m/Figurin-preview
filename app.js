@@ -1316,6 +1316,7 @@ function showWizardStep(n) {
   document.querySelectorAll('[data-wpanel]').forEach(p => { const on = +p.dataset.wpanel === wizardStep; p.hidden = !on; p.classList.toggle('is-active', on); });
   document.querySelectorAll('[data-wstep]').forEach(b => { const on = +b.dataset.wstep === wizardStep; b.classList.toggle('is-active', on); if (on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
   $('#wizardCounter').textContent = 'STEP 0' + wizardStep + ' / 04';
+  if (wizardStep === 3) renderWizardMotion();
   if (wizardStep === 4) renderReview();
   syncUI();
   $('#setupWizard').scrollTo({top:0,behavior:CFG.reduce ? 'auto' : 'smooth'});
@@ -1331,6 +1332,38 @@ function finishWizard() {
   syncUI(); refreshMD();
   $('#storePreview').scrollIntoView({behavior: CFG.reduce ? 'auto' : 'smooth', block:'start'});
 }
+
+/* Guided wizard: reuse the motion library's real demos for the active selection. */
+let wizardMotionCat = 'entrance';
+function renderWizardMotion(cat = wizardMotionCat) {
+  const host = $('#wizardMotionDemo');
+  if (!host) return;
+  const a = byId(CFG.sel[cat]);
+  if (!a || !DEMO[a.id]) return;
+  wizardMotionCat = cat;
+  mountDemo(a, host);
+  $('#wizardMotionName').textContent = a.name;
+  $('#wizardMotionDesc').textContent = a.desc;
+  $('#wizardMotionHint').textContent = CFG.reduce ? 'Reduced motion aktif.' : (host.dataset.hint || 'Tekan Replay untuk mengulang.');
+  $('#wizardMotionReplay').disabled = !DEMO[a.id].run && !DEMO[a.id].bind;
+}
+function replayWizardMotion() {
+  const host = $('#wizardMotionDemo');
+  const a = byId(CFG.sel[wizardMotionCat]);
+  if (!a) return;
+  if (DEMO[a.id].run) DEMO[a.id].run(host);
+  else mountDemo(a, host);
+}
+$('[data-wpanel="3"] select[data-sel^="sel."]').forEach(s => {
+  const cat = s.dataset.sel.split('.')[1];
+  s.addEventListener('focus', () => { if (wizardMotionCat !== cat) renderWizardMotion(cat); });
+  s.addEventListener('change', () => renderWizardMotion(cat));
+});
+$('#wizardMotionReplay').addEventListener('click', replayWizardMotion);
+$('[data-wpanel="3"] [data-cfg], [data-wpanel="3"] select:not([data-sel^="sel."])').forEach(el => {
+  el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'click', () => renderWizardMotion());
+});
+
 /* ---------- wire up ---------- */
 renderShop();
 document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => replay(b.dataset.replay)));
