@@ -139,6 +139,12 @@
        <label><b>F · Page Transition</b><select class="sel" data-sel="sel.transition" id="selTr"></select><small>Transisi antarhalaman dan section.</small></label>
        <label><b>G · 3D Character</b><select class="sel" data-sel="sel.character" id="selCh"></select><small>Gerakan karakter figur 3D.</small></label>
       </div>
+      <div class="wizard-motion-preview" style="margin:20px 0;padding:18px;border:1px solid var(--border, #8886);border-radius:18px">
+       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="eyebrow">LIVE MOTION PREVIEW</span><h3 id="wizardMotionName" style="margin:6px 0"></h3></div><button type="button" class="btn btn-ghost" id="wizardMotionReplay">↻ Replay</button></div>
+       <p id="wizardMotionDesc"></p>
+       <div id="wizardMotionDemo" class="demo live" style="min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative"></div>
+       <small id="wizardMotionHint" aria-live="polite"></small>
+      </div>
       <div class="wizard-motion-settings">
        <label>Duration<div class="seg"><button data-cfg="dur" data-val="fast">Fast</button><button data-cfg="dur" data-val="normal">Normal</button><button data-cfg="dur" data-val="slow">Slow</button></div></label>
        <label>Intensity<div class="seg"><button data-cfg="int" data-val="subtle">Subtle</button><button data-cfg="int" data-val="medium">Medium</button><button data-cfg="int" data-val="strong">Strong</button></div></label>
