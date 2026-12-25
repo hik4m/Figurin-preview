@@ -1120,7 +1120,7 @@ document.addEventListener('click', e => {
   const p = e.target.closest('[data-pick]'); if (p) { setCfg('sel.' + p.dataset.pickCat, p.dataset.pick); toast(`${byId(p.dataset.pick).name} selected for ${MCATS.find(c => c[0] === p.dataset.pickCat)[2]}`); return; }
   const c = e.target.closest('[data-compare]'); if (c) { const id = c.dataset.compare; const i = CMP.indexOf(id); if (i > -1) CMP.splice(i, 1); else { if (CMP.length >= 3) { toast('Compare holds up to 3 animations. Remove one first.'); return; } CMP.push(id); } renderCompare(); syncCompareBtns(); return; }
   const u = e.target.closest('[data-uncompare]'); if (u) { CMP.splice(CMP.indexOf(u.dataset.uncompare), 1); renderCompare(); syncCompareBtns(); return; }
-  const r = e.target.closest('[data-replayA]'); if (r) { const h = $('.demo', r.closest('.mcard')); DEMO[r.dataset.replaya].run(h); }
+  const r = e.target.closest('[data-replayA]'); if (r) { const h = $('.demo', r.closest('.mcard')); const D = DEMO[r.dataset.replaya]; if (D.reset) { h.getAnimations({ subtree: true }).forEach(anim => anim.cancel()); D.reset(h); } D.run(h); }
 });
 /* =====================================================================
    LIVE PREVIEW (a small working storefront driven by CFG)
@@ -1351,8 +1351,14 @@ function replayWizardMotion() {
   const host = $('#wizardMotionDemo');
   const a = byId(CFG.sel[wizardMotionCat]);
   if (!a) return;
-  if (DEMO[a.id].run) DEMO[a.id].run(host);
-  else mountDemo(a, host);
+  const D = DEMO[a.id];
+  if (D.run) {
+    if (D.reset) {
+      host.getAnimations({ subtree: true }).forEach(anim => anim.cancel());
+      D.reset(host);
+    }
+    D.run(host);
+  } else mountDemo(a, host);
 }
 $$('[data-wpanel="3"] select[data-sel^="sel."]').forEach(s => {
   const cat = s.dataset.sel.split('.')[1];
